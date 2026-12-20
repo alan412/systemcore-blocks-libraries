@@ -75,6 +75,22 @@ for DIR in "$@"; do
     done <<< "$FOUND"
 done
 
+# Libraries with the same name would overwrite each other in build/, and in Blocks.
+python3 - "${LIBRARY_DIRS[@]}" <<'EOF'
+import json, sys
+dirs_by_name = {}
+# A directory can be listed twice, if the directories given to this script overlap.
+for library_dir in dict.fromkeys(sys.argv[1:]):
+    with open(library_dir + '/metadata.json') as f:
+        dirs_by_name.setdefault(json.load(f)['name'], []).append(library_dir)
+duplicates = {name: dirs for name, dirs in dirs_by_name.items() if len(dirs) > 1}
+for name, dirs in duplicates.items():
+    print(f'More than one library is named "{name}" in metadata.json:', file=sys.stderr)
+    for library_dir in dirs:
+        print(f'  {library_dir}', file=sys.stderr)
+sys.exit(1 if duplicates else 0)
+EOF
+
 for LIBRARY_DIR in "${LIBRARY_DIRS[@]}"; do
     NAME="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["name"])' "$LIBRARY_DIR/metadata.json")"
     STAGING_DIR="$BUILD_DIR/.staging-$NAME"
