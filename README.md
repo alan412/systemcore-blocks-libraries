@@ -37,9 +37,10 @@ Building a library needs Python 3.12 or later. Building one that downloads wheel
 ## Building
 
 ```bash
-tools/build.sh                       # builds everything in libraries/ and examples/
-tools/build.sh examples/pid_tools    # builds one library
-tools/build.sh --force               # builds them even if nothing changed
+tools/build.sh                       # builds everything in libraries/
+tools/build.sh examples/pid_tools    # builds one example
+tools/build.sh examples/*            # builds all of the examples
+tools/build.sh --force               # builds even if nothing changed
 ```
 
 A library is skipped if its `.blocks_lib` is newer than everything it is built from. Each library is

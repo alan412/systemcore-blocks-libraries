@@ -5,7 +5,8 @@
 # Builds .blocks_lib files.
 #
 # Usage: tools/build.sh [--force] [library_dir ...]
-# With no arguments, every directory in libraries/ and examples/ that has a metadata.json is built.
+# With no arguments, every directory in libraries/ that has a metadata.json is built. The examples are
+# only built when their directories are given, like tools/build.sh examples/pid_tools.
 # A library whose .blocks_lib is newer than everything it is built from is skipped, unless --force
 # is given.
 #
@@ -40,7 +41,7 @@ if [ "$1" = "--force" ]; then
 fi
 
 if [ $# -eq 0 ]; then
-    set -- "$ROOT_DIR"/libraries/*/metadata.json "$ROOT_DIR"/examples/*/metadata.json
+    set -- "$ROOT_DIR"/libraries/*/metadata.json
     set -- "${@%/metadata.json}"
 fi
 
