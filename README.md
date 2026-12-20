@@ -39,9 +39,12 @@ Building a library needs Python 3.12 or later. Building one that downloads wheel
 ```bash
 tools/build.sh                       # builds everything in libraries/
 tools/build.sh examples/pid_tools    # builds one example
-tools/build.sh examples/*            # builds all of the examples
+tools/build.sh examples              # builds all of the examples
 tools/build.sh --force               # builds even if nothing changed
 ```
+
+`build.sh` builds every library in the directories it is given. A library is a directory that has a
+`metadata.json`.
 
 A library is skipped if its `.blocks_lib` is newer than everything it is built from. Each library is
 written to `build/<name>.blocks_lib`. Upload it from **Manage > Libraries...** in Blocks.

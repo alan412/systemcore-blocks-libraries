@@ -4,9 +4,10 @@
 
 # Builds .blocks_lib files.
 #
-# Usage: tools/build.sh [--force] [library_dir ...]
-# With no arguments, every directory in libraries/ that has a metadata.json is built. The examples are
-# only built when their directories are given, like tools/build.sh examples/pid_tools.
+# Usage: tools/build.sh [--force] [dir ...]
+# Builds every library in the given directories. A library is a directory that has a metadata.json.
+# With no directories, everything in libraries/ is built. The examples are only built when they are
+# asked for, like tools/build.sh examples or tools/build.sh examples/pid_tools.
 # A library whose .blocks_lib is newer than everything it is built from is skipped, unless --force
 # is given.
 #
@@ -34,6 +35,22 @@ ensure_installer() {
     fi
 }
 
+# Prints the directory of each library in the given directory, which can be a library itself. Doesn't
+# look inside of libraries.
+find_libraries() {
+    if [ -f "$1/metadata.json" ]; then
+        echo "$1"
+        return
+    fi
+    local DIR
+    for DIR in "$1"/*/; do
+        DIR="${DIR%/}"
+        if [ -d "$DIR" ] && [ "$(basename "$DIR")" != venv ]; then
+            find_libraries "$DIR"
+        fi
+    done
+}
+
 FORCE=false
 if [ "$1" = "--force" ]; then
     FORCE=true
@@ -41,12 +58,24 @@ if [ "$1" = "--force" ]; then
 fi
 
 if [ $# -eq 0 ]; then
-    set -- "$ROOT_DIR"/libraries/*/metadata.json
-    set -- "${@%/metadata.json}"
+    set -- "$ROOT_DIR/libraries"
 fi
 
-for LIBRARY in "$@"; do
-    LIBRARY_DIR="$(cd "$LIBRARY" && pwd)"
+LIBRARY_DIRS=()
+for DIR in "$@"; do
+    # This is separate so that the script stops here if the directory doesn't exist.
+    ABSOLUTE_DIR="$(cd "$DIR" && pwd)"
+    FOUND="$(find_libraries "$ABSOLUTE_DIR")"
+    if [ -z "$FOUND" ]; then
+        echo "No libraries found in $DIR: there is no metadata.json." >&2
+        exit 1
+    fi
+    while IFS= read -r LIBRARY_DIR; do
+        LIBRARY_DIRS+=("$LIBRARY_DIR")
+    done <<< "$FOUND"
+done
+
+for LIBRARY_DIR in "${LIBRARY_DIRS[@]}"; do
     NAME="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["name"])' "$LIBRARY_DIR/metadata.json")"
     STAGING_DIR="$BUILD_DIR/.staging-$NAME"
     DOWNLOAD_DIR="$BUILD_DIR/.download-$NAME"
