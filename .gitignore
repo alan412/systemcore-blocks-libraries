@@ -1,0 +1,10 @@
+# built .blocks_lib files
+/build/
+
+# python stuff
+__pycache__/
+venv/
+*.egg-info
+
+# misc
+.DS_Store
