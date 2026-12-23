@@ -1,0 +1,43 @@
+name: MakeRelease
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Build libraries
+        run: tools/build.sh
+
+      - name: List library versions
+        run: |
+          python3 - build/*.blocks_lib > build/notes.md <<'EOF'
+          import json, sys, zipfile
+          print('## Libraries')
+          for path in sys.argv[1:]:
+              with zipfile.ZipFile(path) as library:
+                  metadata = json.loads(library.read('metadata.json'))
+              name = metadata.get('displayName', metadata['name'])
+              print(f"- {name} {metadata['version']}")
+          EOF
+
+      - name: Create GitHub release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --title "Release $GITHUB_REF_NAME" \
+            --notes "$(cat build/notes.md)" \
+            --generate-notes \
+            build/*.blocks_lib
