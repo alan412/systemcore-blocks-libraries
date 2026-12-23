@@ -19,20 +19,42 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-# The version of the robotpy installer, which downloads the wheels that are built for the robot.
-INSTALLER_REQUIREMENTS="$SCRIPT_DIR/installer_requirements.txt"
+# Has the version of Blocks, which decides the version of the robotpy installer. The installer
+# downloads the wheels that are built for the robot.
+GENERATOR_REQUIREMENTS="$SCRIPT_DIR/generator_requirements.txt"
 INSTALLER_VENV="$SCRIPT_DIR/venv"
 # Every library is built into this one directory.
 BUILD_DIR="$ROOT_DIR/build"
 
-# Creates the venv with the robotpy installer, and updates it when the requirements have changed.
+# Creates the venv with the robotpy installer, and updates it when the version of Blocks has changed.
+# The version of the installer is the one that that version of Blocks uses, which is in its
+# packaging/versions.sh.
 ensure_installer() {
-    if ! cmp -s "$INSTALLER_REQUIREMENTS" "$INSTALLER_VENV/installed_requirements.txt"; then
-        echo "Installing the robotpy installer..."
-        python3 -m venv "$INSTALLER_VENV"
-        "$INSTALLER_VENV/bin/python3" -m pip install --quiet -r "$INSTALLER_REQUIREMENTS"
-        cp "$INSTALLER_REQUIREMENTS" "$INSTALLER_VENV/installed_requirements.txt"
+    local BLOCKS_TAG VERSIONS_URL VERSIONS INSTALLER_VERSION
+    BLOCKS_TAG="$(sed -nE 's/^[^#]*systemcore-blocks-interface\.git@([^#[:space:]]+).*/\1/p' "$GENERATOR_REQUIREMENTS")"
+    if [ -z "$BLOCKS_TAG" ]; then
+        echo "Can't find the version of Blocks in $GENERATOR_REQUIREMENTS." >&2
+        exit 1
     fi
+    if [ "$(cat "$INSTALLER_VENV/blocks_tag.txt" 2>/dev/null)" = "$BLOCKS_TAG" ]; then
+        return
+    fi
+
+    VERSIONS_URL="https://raw.githubusercontent.com/wpilibsuite/systemcore-blocks-interface/$BLOCKS_TAG/packaging/versions.sh"
+    if ! VERSIONS="$(curl -fsSL --retry 3 "$VERSIONS_URL")"; then
+        echo "Can't download $VERSIONS_URL, which has the version of the robotpy installer." >&2
+        exit 1
+    fi
+    INSTALLER_VERSION="$(sed -nE 's/^ROBOTPY_INSTALLER_VERSION="?([0-9A-Za-z.]+)"?.*/\1/p' <<< "$VERSIONS")"
+    if [ -z "$INSTALLER_VERSION" ]; then
+        echo "Can't find ROBOTPY_INSTALLER_VERSION in $VERSIONS_URL." >&2
+        exit 1
+    fi
+
+    echo "Installing robotpy-installer $INSTALLER_VERSION, for Blocks $BLOCKS_TAG..."
+    python3 -m venv "$INSTALLER_VENV"
+    "$INSTALLER_VENV/bin/python3" -m pip install --quiet "robotpy-installer==$INSTALLER_VERSION"
+    echo "$BLOCKS_TAG" > "$INSTALLER_VENV/blocks_tag.txt"
 }
 
 # Prints the directory of each library in the given directory, which can be a library itself. Doesn't
@@ -97,7 +119,7 @@ for LIBRARY_DIR in "${LIBRARY_DIRS[@]}"; do
     DOWNLOAD_DIR="$BUILD_DIR/.download-$NAME"
     OUTPUT="$BUILD_DIR/$NAME.blocks_lib"
 
-    if ! $FORCE && [ -f "$OUTPUT" ] && [ -z "$(find "$LIBRARY_DIR" "${BASH_SOURCE[0]}" "$INSTALLER_REQUIREMENTS" \
+    if ! $FORCE && [ -f "$OUTPUT" ] && [ -z "$(find "$LIBRARY_DIR" "${BASH_SOURCE[0]}" "$GENERATOR_REQUIREMENTS" \
             \( -name __pycache__ -o -name venv -o -name .DS_Store \) -prune -o -newer "$OUTPUT" -print | head -1)" ]; then
         echo "$NAME is up to date, skipping."
         continue
