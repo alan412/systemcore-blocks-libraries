@@ -1,4 +1,5 @@
 # The modules from systemcore-blocks-interface that generate components/ and python_data/, and the
-# version of robotpy that Blocks uses.
+# version of robotpy that Blocks uses. build.sh also uses the tag to find the version of the robotpy
+# installer.
 # Only use released versions of Blocks. 0.13.0 is the first one that this works with.
-systemcore-blocks-python-tools @ git+https://github.com/wpilibsuite/systemcore-blocks-interface.git@v0.13.0#subdirectory=python_tools
+systemcore-blocks-python-tools @ git+https://github.com/wpilibsuite/systemcore-blocks-interface.git@v2027.1.0-beta.1#subdirectory=python_tools
