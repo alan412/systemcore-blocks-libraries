@@ -58,6 +58,9 @@ pip install -r ../../../tools/generator_requirements.txt -r requirements.txt
 python generate_python_data.py
 ```
 
+This needs a version of Blocks after 2027.1.0-beta.1, because the generator in that version doesn't
+have `default_name`, which makes Blocks suggest names like `my_cancoder` instead of `my_ca_ncoder`.
+
 It warns about underscores in the names of some of Phoenix's enums, which the library doesn't use.
 `--add_unused_to_ignore` adds the enums that the library doesn't use to `ignore`.
 

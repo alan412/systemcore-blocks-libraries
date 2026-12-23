@@ -39,6 +39,7 @@
             "tooltip": "Creates a Talon FXS, the motor controller for Minion, NEO, and brushed motors, and resets it\n    to its default settings, so that it only has the settings that the robot code gives it.\n\n    :param can_port:          The CAN bus that the Talon FXS is connected to.\n    :param device_id:         The CAN device id of the Talon FXS, set with Phoenix Tuner X.\n    :param motor_arrangement: The kind of motor connected to the Talon FXS, like MINION_JST. The\n                              motor doesn't run if it is DISABLED.\n    "
         }
     ],
+    "defaultName": "talon_fxs",
     "enums": [],
     "instanceMethods": [
         {

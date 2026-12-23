@@ -29,6 +29,7 @@
             "tooltip": "Creates a CANdle, an LED controller, and resets it to its default settings, so that it only\n    has the settings that the robot code gives it.\n\n    :param can_port:  The CAN bus that the CANdle is connected to.\n    :param device_id: The CAN device id of the CANdle, set with Phoenix Tuner X.\n    "
         }
     ],
+    "defaultName": "candle",
     "enums": [],
     "instanceMethods": [
         {

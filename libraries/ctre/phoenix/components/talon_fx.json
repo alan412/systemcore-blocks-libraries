@@ -29,6 +29,7 @@
             "tooltip": "Creates a Talon FX, the motor controller in Kraken and Falcon motors, and resets it to its\n    default settings, so that it only has the settings that the robot code gives it.\n\n    :param can_port:  The CAN bus that the Talon FX is connected to.\n    :param device_id: The CAN device id of the Talon FX, set with Phoenix Tuner X.\n    "
         }
     ],
+    "defaultName": "talon_fx",
     "enums": [],
     "instanceMethods": [
         {

@@ -29,6 +29,7 @@
             "tooltip": "Creates a CANdi, which connects switches and encoders to the CAN bus, and resets it to its\n    default settings, so that it only has the settings that the robot code gives it.\n\n    :param can_port:  The CAN bus that the CANdi is connected to.\n    :param device_id: The CAN device id of the CANdi, set with Phoenix Tuner X.\n    "
         }
     ],
+    "defaultName": "candi",
     "enums": [],
     "instanceMethods": [
         {

@@ -29,6 +29,7 @@
             "tooltip": "Creates a Pigeon 2, a gyro and accelerometer. It keeps the settings that are saved on it,\n    like a mount calibration from Phoenix Tuner X.\n\n    :param can_port:  The CAN bus that the Pigeon 2 is connected to.\n    :param device_id: The CAN device id of the Pigeon 2, set with Phoenix Tuner X.\n    "
         }
     ],
+    "defaultName": "pigeon2",
     "enums": [],
     "instanceMethods": [
         {

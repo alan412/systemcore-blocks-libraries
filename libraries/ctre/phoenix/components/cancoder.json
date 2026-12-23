@@ -29,6 +29,7 @@
             "tooltip": "Creates a CANcoder, a magnetic encoder. It keeps the settings that are saved on it, like a\n    magnet offset that was set with Phoenix Tuner X.\n\n    :param can_port:  The CAN bus that the CANcoder is connected to.\n    :param device_id: The CAN device id of the CANcoder, set with Phoenix Tuner X.\n    "
         }
     ],
+    "defaultName": "cancoder",
     "enums": [],
     "instanceMethods": [
         {

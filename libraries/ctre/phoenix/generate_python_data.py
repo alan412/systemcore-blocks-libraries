@@ -39,17 +39,20 @@ def create_component(
     expected_constructor_arg_names=['can_port', 'device_id', *extra_args],
     component_args=[
       # Phoenix 6 needs a device id, which Blocks doesn't ask for on a MotionCore CAN bus, so the
-      # port only offers the Systemcore's own CAN buses. It is named for the device, like
-      # talon_fx.
+      # port only offers the Systemcore's own CAN buses.
       json_util.createArgData(
-          _PORT_NAMES[class_name], 'SYSTEMCORE_BUILTIN_CAN_PORT__CAN_DEVICE_ID', '0__1'),
+          _DEFAULT_NAMES[class_name], 'SYSTEMCORE_BUILTIN_CAN_PORT__CAN_DEVICE_ID', '0__1'),
       *(json_util.createArgData(name, '', default) for name, default in extra_args.items()),
     ],
     common_method_names=common_method_names,
+    # Without this, Blocks would suggest names like my_ca_ncoder for a CANcoder.
+    default_name=_DEFAULT_NAMES[class_name],
   )
 
 
-_PORT_NAMES = {
+# The names of the devices. Blocks suggests names for components that are made from them, like
+# my_cancoder, and the ports are named for them.
+_DEFAULT_NAMES = {
   'phoenix6_blocks.CANcoder': 'cancoder',
   'phoenix6_blocks.CANdi': 'candi',
   'phoenix6_blocks.CANdle': 'candle',

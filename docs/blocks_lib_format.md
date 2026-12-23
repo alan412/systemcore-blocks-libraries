@@ -191,6 +191,10 @@ self.my_limit_switch = my_library.components.LimitSwitch(
 ```
 
 - `className` must be the full name of the class, starting with `moduleName`.
+- `defaultName` is optional. Blocks suggests a name for a new component, like `my_limit_switch`, that
+  it makes from the class name. If that is wrong, like `my_ca_ncoder` for `CANcoder`, set
+  `defaultName` to the snake_case name to use after `my_`, like `"cancoder"`. Versions of Blocks up to
+  2027.1.0-beta.1 ignore it.
 - At least one constructor needs `"isComponent": true` and `componentArgs`. `componentArgs` are
   what the user fills in on the component block, in the order they are passed to the constructor.
   Their `type` is either a Python type (`int`, `float`, `str`, `bool`, ...) or a port type from
