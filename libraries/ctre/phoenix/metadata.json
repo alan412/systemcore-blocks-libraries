@@ -7,5 +7,5 @@
   "author": "FIRST and other WPILib contributors",
   "summary": "Components for CTR Electronics hardware, from phoenix6.",
   "details": "Adds Talon FX (Kraken and Falcon), Talon FXS, CANcoder, Pigeon 2, Pigeon 3, CANrange, CANdi, and CANdle components.\n\nThe components and python data are generated from phoenix6 and phoenix6_blocks by generate_python_data.py.",
-  "blocksVersion": ">=2027.1.0-beta1"
+  "blocksVersion": ">=2027.1.0-beta.1"
 }
