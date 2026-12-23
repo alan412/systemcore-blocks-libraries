@@ -30,17 +30,20 @@ BUILD_DIR="$ROOT_DIR/build"
 # The version of the installer is the one that that version of Blocks uses, which is in its
 # packaging/versions.sh.
 ensure_installer() {
-    local BLOCKS_TAG VERSIONS_URL VERSIONS INSTALLER_VERSION
-    BLOCKS_TAG="$(sed -nE 's/^[^#]*systemcore-blocks-interface\.git@([^#[:space:]]+).*/\1/p' "$GENERATOR_REQUIREMENTS")"
-    if [ -z "$BLOCKS_TAG" ]; then
+    local BLOCKS BLOCKS_REPO BLOCKS_TAG VERSIONS_URL VERSIONS INSTALLER_VERSION
+    # Like wpilibsuite/systemcore-blocks-interface@v0.13.0. It can also be a branch of a fork.
+    BLOCKS="$(sed -nE 's|^[^#]*github\.com/([^/]+/systemcore-blocks-interface)\.git@([^#[:space:]]+).*|\1@\2|p' "$GENERATOR_REQUIREMENTS")"
+    BLOCKS_REPO="${BLOCKS%%@*}"
+    BLOCKS_TAG="${BLOCKS#*@}"
+    if [ -z "$BLOCKS" ]; then
         echo "Can't find the version of Blocks in $GENERATOR_REQUIREMENTS." >&2
         exit 1
     fi
-    if [ "$(cat "$INSTALLER_VENV/blocks_tag.txt" 2>/dev/null)" = "$BLOCKS_TAG" ]; then
+    if [ "$(cat "$INSTALLER_VENV/blocks_version.txt" 2>/dev/null)" = "$BLOCKS" ]; then
         return
     fi
 
-    VERSIONS_URL="https://raw.githubusercontent.com/wpilibsuite/systemcore-blocks-interface/$BLOCKS_TAG/packaging/versions.sh"
+    VERSIONS_URL="https://raw.githubusercontent.com/$BLOCKS_REPO/$BLOCKS_TAG/packaging/versions.sh"
     if ! VERSIONS="$(curl -fsSL --retry 3 "$VERSIONS_URL")"; then
         echo "Can't download $VERSIONS_URL, which has the version of the robotpy installer." >&2
         exit 1
@@ -51,10 +54,10 @@ ensure_installer() {
         exit 1
     fi
 
-    echo "Installing robotpy-installer $INSTALLER_VERSION, for Blocks $BLOCKS_TAG..."
+    echo "Installing robotpy-installer $INSTALLER_VERSION, for $BLOCKS..."
     python3 -m venv "$INSTALLER_VENV"
     "$INSTALLER_VENV/bin/python3" -m pip install --quiet "robotpy-installer==$INSTALLER_VERSION"
-    echo "$BLOCKS_TAG" > "$INSTALLER_VENV/blocks_tag.txt"
+    echo "$BLOCKS" > "$INSTALLER_VENV/blocks_version.txt"
 }
 
 # Prints the directory of each library in the given directory, which can be a library itself. Doesn't
