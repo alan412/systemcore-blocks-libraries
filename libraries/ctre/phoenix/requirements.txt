@@ -1,0 +1,5 @@
+# phoenix6 is used twice:
+#   - build.sh downloads its wheel for the robot into the library's wheels/ directory.
+#   - generate_python_data.py imports it to generate components/ and python_data/, so install it
+#     with pip install -r requirements.txt, as described in README.md.
+phoenix6==27.0.0b1

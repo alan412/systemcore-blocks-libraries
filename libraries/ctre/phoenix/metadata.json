@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "name": "ctre_phoenix6",
+  "displayName": "CTRE Phoenix 6",
+  "color": "#43A047",
+  "version": "27.0.0b1-v1",
+  "author": "FIRST and other WPILib contributors",
+  "summary": "Components for CTR Electronics hardware, from phoenix6.",
+  "details": "Adds Talon FX (Kraken and Falcon), Talon FXS, CANcoder, Pigeon 2, Pigeon 3, CANrange, CANdi, and CANdle components.\n\nThe components and python data are generated from phoenix6 and phoenix6_blocks by generate_python_data.py.",
+  "blocksVersion": ">=2027.1.0-beta1"
+}

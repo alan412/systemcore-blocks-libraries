@@ -1,0 +1,175 @@
+{
+    "className": "phoenix6_blocks.CANcoder",
+    "classVariables": [],
+    "constructors": [
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "can_port",
+                    "type": "wpilib.CANPort"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "device_id",
+                    "type": "int"
+                }
+            ],
+            "componentArgs": [
+                {
+                    "defaultValue": "0__1",
+                    "name": "cancoder",
+                    "type": "SYSTEMCORE_BUILTIN_CAN_PORT__CAN_DEVICE_ID"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANcoder",
+            "functionName": "__init__",
+            "isComponent": true,
+            "returnType": "phoenix6_blocks.CANcoder",
+            "tooltip": "Creates a CANcoder, a magnetic encoder. It keeps the settings that are saved on it, like a\n    magnet offset that was set with Phoenix Tuner X.\n\n    :param can_port:  The CAN bus that the CANcoder is connected to.\n    :param device_id: The CAN device id of the CANcoder, set with Phoenix Tuner X.\n    "
+        }
+    ],
+    "enums": [],
+    "instanceMethods": [
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANcoder"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANcoder",
+            "functionName": "clear_sticky_faults",
+            "returnType": "None",
+            "tooltip": "Clears the device's sticky faults, which are the problems that it remembers having until\n    they are cleared. Phoenix Tuner X shows them."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANcoder"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANcoder",
+            "functionName": "get_absolute_position",
+            "isCommon": true,
+            "returnType": "float",
+            "tooltip": "Returns the direction that the magnet is pointing, in rotations. By default it is from -0.5\n    to 0.5. It is the same after the robot restarts."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANcoder"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANcoder",
+            "functionName": "get_magnet_health",
+            "returnType": "phoenix6.signals.MagnetHealthValue",
+            "tooltip": "Returns whether the magnet is at a good distance from the CANcoder. GREEN is good, ORANGE\n    works but is less accurate, and RED is too close or too far."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANcoder"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANcoder",
+            "functionName": "get_position",
+            "isCommon": true,
+            "returnType": "float",
+            "tooltip": "Returns the position, in rotations, which counts full rotations."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANcoder"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANcoder",
+            "functionName": "get_velocity",
+            "isCommon": true,
+            "returnType": "float",
+            "tooltip": "Returns the velocity, in rotations per second."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANcoder"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANcoder",
+            "functionName": "is_connected",
+            "returnType": "bool",
+            "tooltip": "Returns whether the robot is hearing from the device on the CAN bus."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANcoder"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "is_inverted",
+                    "type": "bool"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANcoder",
+            "functionName": "set_inverted",
+            "returnType": "None",
+            "tooltip": "Sets which way is positive. This is saved on the CANcoder.\n\n    :param is_inverted: False if counterclockwise is positive, or True if clockwise is, as seen\n                        from the side of the CANcoder with the LED.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANcoder"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "offset",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANcoder",
+            "functionName": "set_magnet_offset",
+            "returnType": "None",
+            "tooltip": "Sets what is added to the absolute position, so that it is 0 where you want it to be. This\n    is saved on the CANcoder, and replaces an offset that was set with Phoenix Tuner X.\n\n    :param offset: The offset, in rotations, from -1 to 1.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANcoder"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "position",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANcoder",
+            "functionName": "set_position",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Changes what get_position returns. It doesn't change the absolute position.\n\n    :param position: The position that it is at now, in rotations.\n    "
+        }
+    ],
+    "instanceVariables": [],
+    "isComponent": true,
+    "moduleName": "phoenix6_blocks",
+    "staticMethods": []
+}

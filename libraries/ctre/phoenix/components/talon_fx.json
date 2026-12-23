@@ -1,0 +1,749 @@
+{
+    "className": "phoenix6_blocks.TalonFX",
+    "classVariables": [],
+    "constructors": [
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "can_port",
+                    "type": "wpilib.CANPort"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "device_id",
+                    "type": "int"
+                }
+            ],
+            "componentArgs": [
+                {
+                    "defaultValue": "0__1",
+                    "name": "talon_fx",
+                    "type": "SYSTEMCORE_BUILTIN_CAN_PORT__CAN_DEVICE_ID"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "__init__",
+            "isComponent": true,
+            "returnType": "phoenix6_blocks.TalonFX",
+            "tooltip": "Creates a Talon FX, the motor controller in Kraken and Falcon motors, and resets it to its\n    default settings, so that it only has the settings that the robot code gives it.\n\n    :param can_port:  The CAN bus that the Talon FX is connected to.\n    :param device_id: The CAN device id of the Talon FX, set with Phoenix Tuner X.\n    "
+        }
+    ],
+    "enums": [],
+    "instanceMethods": [
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "clear_sticky_faults",
+            "returnType": "None",
+            "tooltip": "Clears the device's sticky faults, which are the problems that it remembers having until\n    they are cleared. Phoenix Tuner X shows them."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "other",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "copy_settings_from",
+            "returnType": "None",
+            "tooltip": "Gives this Talon all of the settings of another one, like its neutral mode, current limits,\n    and PID gains, so that a group of motors can be set up by setting up one of them. This replaces\n    all of the settings of this Talon except set_inverted, since motors in a group often turn\n    opposite ways. Which Talon it follows isn't copied.\n\n    :param other: The Talon to copy the settings of.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "disable_soft_limits",
+            "returnType": "None",
+            "tooltip": "Lets the mechanism move to any position again, after set_soft_limits."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "leader",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "False",
+                    "name": "invert",
+                    "type": "bool"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "follow",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Makes this motor do whatever another motor does, for motors that drive the same mechanism.\n    Both have to be on the same CAN bus.\n\n    :param leader: The Talon to follow.\n    :param invert: Whether to turn the opposite way from the leader.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "get_acceleration",
+            "returnType": "float",
+            "tooltip": "Returns the acceleration, in rotations per second squared."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "get_inverted",
+            "returnType": "bool",
+            "tooltip": "Returns whether the motor is inverted, set with set_inverted."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "get_position",
+            "isCommon": true,
+            "returnType": "float",
+            "tooltip": "Returns the position, in rotations. It is the motor's, unless it has been changed with\n    set_gear_ratio or set_cancoder."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "get_stator_current",
+            "returnType": "float",
+            "tooltip": "Returns the current in the motor, in amps. It goes up when the motor pushes harder, so it\n    can be used to tell when a mechanism has run into something. It is negative when the motor is\n    braking."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "get_supply_current",
+            "returnType": "float",
+            "tooltip": "Returns the current that the motor is drawing from the battery, in amps."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "get_supply_voltage",
+            "returnType": "float",
+            "tooltip": "Returns the battery voltage that the Talon measures, in volts."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "get_temperature",
+            "returnType": "float",
+            "tooltip": "Returns the temperature of the Talon, in degrees Celsius."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "get_throttle",
+            "returnType": "float",
+            "tooltip": "Returns the fraction of full power that the motor is running at, from -1.0 to 1.0,\n    including when a setpoint, a voltage, or another motor is controlling it."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "get_velocity",
+            "isCommon": true,
+            "returnType": "float",
+            "tooltip": "Returns the velocity, in rotations per second. It is the motor's, unless it has been\n    changed with set_gear_ratio or set_cancoder."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "get_voltage",
+            "returnType": "float",
+            "tooltip": "Returns the voltage that the motor is being given, in volts."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "tolerance",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "is_at_setpoint",
+            "isCommon": true,
+            "returnType": "bool",
+            "tooltip": "Returns whether the motor has reached the target of the last setpoint. Returns False if\n    the motor was last controlled some other way.\n\n    :param tolerance: How close is close enough, in rotations for a position or rotations per\n                      second for a velocity.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "is_connected",
+            "returnType": "bool",
+            "tooltip": "Returns whether the robot is hearing from the device on the CAN bus."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "is_forward_limit_closed",
+            "returnType": "bool",
+            "tooltip": "Returns whether the forward limit switch is closed. When it is, the motor can't go\n    forward."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "is_reverse_limit_closed",
+            "returnType": "bool",
+            "tooltip": "Returns whether the reverse limit switch is closed. When it is, the motor can't go\n    backward."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "cancoder",
+                    "type": "phoenix6_blocks.CANcoder"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_cancoder",
+            "returnType": "None",
+            "tooltip": "Uses a CANcoder to measure the position and velocity instead of the sensor in the motor, for\n    an arm or a swerve module that has to know its position when the robot starts. Both have to be\n    on the same CAN bus. If the CANcoder isn't on the mechanism's own shaft, use set_gear_ratio with\n    the ratio between the CANcoder and the mechanism.\n\n    :param cancoder: The CANcoder to use.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "enabled",
+                    "type": "bool"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_continuous_wrap",
+            "returnType": "None",
+            "tooltip": "Makes the position setpoints go the shortest way around, for a mechanism that can turn all\n    the way around, like the steering of a swerve module. Use set_gear_ratio so that one rotation\n    is one rotation of the mechanism.\n\n    :param enabled: True to go the shortest way around.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "s",
+                    "type": "float"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "v",
+                    "type": "float"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "a",
+                    "type": "float"
+                },
+                {
+                    "defaultValue": "0",
+                    "name": "slot",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_feedforward",
+            "returnType": "None",
+            "tooltip": "Sets the feedforward gains that the setpoint methods add to the PID output. Feedforward\n    gives the motor the voltage that the target needs right away, so PID only has to fix what's\n    left, which makes reaching a velocity much faster and steadier.\n\n    :param s:    The voltage it takes to start the motor moving, in volts.\n    :param v:    The voltage for each rotation per second of velocity.\n    :param a:    The voltage for each rotation per second squared of acceleration.\n    :param slot: The slot to set the gains for, 0 to 2. The setpoint methods choose the slot to use.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "ratio",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_gear_ratio",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Sets how many times the sensor turns for each turn of the mechanism, so that positions and\n    velocities are the mechanism's instead of the motor's. After set_cancoder, it is the ratio\n    between the CANcoder and the mechanism, not between the motor and the mechanism.\n\n    :param ratio: The number of rotations of the sensor for one rotation of the mechanism. For a\n                  10 to 1 gearbox, use 10.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "g",
+                    "type": "float"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "gravity_type",
+                    "type": "phoenix6.signals.GravityTypeValue"
+                },
+                {
+                    "defaultValue": "0",
+                    "name": "slot",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_gravity_feedforward",
+            "returnType": "None",
+            "tooltip": "Sets the voltage that holds a mechanism up against gravity, which the setpoint methods add\n    to the PID output.\n\n    :param g:            The voltage it takes to hold the mechanism still, in volts. For an arm, it\n                         is the voltage when the arm is level.\n    :param gravity_type: ELEVATOR_STATIC for an elevator, which needs the same voltage everywhere.\n                         ARM_COSINE for an arm, which needs less the farther it is from level. For\n                         an arm, the position has to be 0 when the arm is level, and set_gear_ratio\n                         has to be set so that the position is the arm's.\n    :param slot:         The slot to set it for, 0 to 2. The setpoint methods choose the slot to\n                         use.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "is_inverted",
+                    "type": "bool"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_inverted",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Makes the motor turn the opposite way, so that a positive throttle or setpoint turns it\n    backward. A motor that isn't inverted turns counterclockwise for a positive throttle, as seen\n    from the front of the motor. It has no effect on a motor that follows another one: to invert a\n    follower, use follow.\n\n    :param is_inverted: True to turn the motor the opposite way.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "volts",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_max_voltage",
+            "returnType": "None",
+            "tooltip": "Limits the voltage that set_voltage and the setpoint methods can give the motor, which is\n    useful while tuning PID on a new mechanism. It doesn't limit set_throttle. The default is 16\n    volts, which is no limit.\n\n    :param volts: The most voltage to give the motor in either direction, in volts.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "cruise_velocity",
+                    "type": "float"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "acceleration",
+                    "type": "float"
+                },
+                {
+                    "defaultValue": "0",
+                    "name": "jerk",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_motion_magic",
+            "returnType": "None",
+            "tooltip": "Sets how fast set_motion_magic_setpoint moves the mechanism. It doesn't move until this has\n    been used.\n\n    :param cruise_velocity: The highest velocity, in rotations per second.\n    :param acceleration:    How quickly to speed up and slow down, in rotations per second squared.\n    :param jerk:            How quickly the acceleration can change, in rotations per second cubed,\n                            which makes the motion smoother. 0 is no limit.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "position",
+                    "type": "float"
+                },
+                {
+                    "defaultValue": "0",
+                    "name": "slot",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_motion_magic_setpoint",
+            "returnType": "None",
+            "tooltip": "Moves the motor smoothly to the given position, speeding up and slowing down as set with\n    set_motion_magic, using the gains from set_pid.\n\n    :param position: The position, in rotations.\n    :param slot:     The slot whose gains to use, 0 to 2.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "neutral_mode",
+                    "type": "phoenix6.signals.NeutralModeValue"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_neutral_mode",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Sets what the motor does when it is stopped: BRAKE holds it in place, COAST lets it spin\n    freely. The default is COAST.\n\n    :param neutral_mode: BRAKE or COAST.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "p",
+                    "type": "float"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "i",
+                    "type": "float"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "d",
+                    "type": "float"
+                },
+                {
+                    "defaultValue": "0",
+                    "name": "slot",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_pid",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Sets the PID gains that the setpoint methods use to reach their target. The output of the\n    PID is in volts, and the error is in rotations for a position and rotations per second for a\n    velocity. Each slot has its own gains, so a mechanism can switch between sets of gains, like one\n    for moving and one for holding still.\n\n    :param p:    The proportional gain, in volts for each unit of error.\n    :param i:    The integral gain.\n    :param d:    The derivative gain.\n    :param slot: The slot to set the gains for, 0 to 2. The setpoint methods choose the slot to use.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "position",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_position",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Changes what position the Talon thinks it is at, without moving the motor. The Talon keeps\n    its position when the robot code restarts, so use this to zero it when the robot starts.\n\n    :param position: The position that it is at now, in rotations.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "position",
+                    "type": "float"
+                },
+                {
+                    "defaultValue": "0",
+                    "name": "slot",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_position_setpoint",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Turns the motor to the given position as fast as it can, using the gains from set_pid.\n\n    :param position: The position, in rotations.\n    :param slot:     The slot whose gains to use, 0 to 2.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "seconds",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_ramp_rate",
+            "returnType": "None",
+            "tooltip": "Sets how long the motor takes to go from stopped to full power, so that it doesn't jerk.\n\n    :param seconds: The time from stopped to full power, in seconds, from 0 to 1. 0 turns ramping\n                    off.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "reverse_limit",
+                    "type": "float"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "forward_limit",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_soft_limits",
+            "returnType": "None",
+            "tooltip": "Keeps the mechanism between two positions, so that an arm or elevator can't be driven past\n    the end of its travel. The Talon stops the motor itself, whatever the robot code tells it to\n    do.\n\n    :param reverse_limit: The lowest position, in rotations.\n    :param forward_limit: The highest position, in rotations.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "amps",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_stator_current_limit",
+            "returnType": "None",
+            "tooltip": "Limits the current in the motor, which limits how hard it can push. This keeps wheels from\n    slipping and protects mechanisms that run into a hard stop. The default is 120 amps.\n\n    :param amps: The most current in the motor, in amps.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "amps",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_supply_current_limit",
+            "returnType": "None",
+            "tooltip": "Limits the current that the motor can draw from the battery, which keeps it from tripping\n    a breaker or browning out the robot. Until this is used, the limit is 70 amps, which is lowered\n    to 40 amps after 1 second. This sets one limit that isn't lowered.\n\n    :param amps: The most current to draw from the battery, in amps.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "throttle",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_throttle",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Runs the motor at a fraction of full power.\n\n    :param throttle: The throttle, from -1.0 for full reverse to 1.0 for full forward.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "velocity",
+                    "type": "float"
+                },
+                {
+                    "defaultValue": "0",
+                    "name": "slot",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_velocity_setpoint",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Spins the motor at the given speed, using the gains from set_pid and set_feedforward.\n\n    :param velocity: The speed, in rotations per second. This isn't rotations per minute: divide\n                     those by 60.\n    :param slot:     The slot whose gains to use, 0 to 2.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "volts",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "set_voltage",
+            "returnType": "None",
+            "tooltip": "Runs the motor at a voltage, which makes it run the same no matter how charged the battery\n    is.\n\n    :param volts: The voltage, in volts. Negative is reverse.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.TalonFX"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.TalonFX",
+            "functionName": "stop_motor",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Stops the motor. set_neutral_mode decides whether it is held in place."
+        }
+    ],
+    "instanceVariables": [],
+    "isComponent": true,
+    "moduleName": "phoenix6_blocks",
+    "staticMethods": []
+}

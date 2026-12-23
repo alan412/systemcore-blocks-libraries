@@ -1,0 +1,259 @@
+{
+    "className": "phoenix6_blocks.Pigeon3",
+    "classVariables": [],
+    "constructors": [
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "can_port",
+                    "type": "wpilib.CANPort"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "device_id",
+                    "type": "int"
+                }
+            ],
+            "componentArgs": [
+                {
+                    "defaultValue": "0__1",
+                    "name": "pigeon3",
+                    "type": "SYSTEMCORE_BUILTIN_CAN_PORT__CAN_DEVICE_ID"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.Pigeon3",
+            "functionName": "__init__",
+            "isComponent": true,
+            "returnType": "phoenix6_blocks.Pigeon3",
+            "tooltip": "Creates a Pigeon 3, a gyro and accelerometer. It keeps the settings that are saved on it,\n    like a mount calibration from Phoenix Tuner X.\n\n    :param can_port:  The CAN bus that the Pigeon 3 is connected to.\n    :param device_id: The CAN device id of the Pigeon 3, set with Phoenix Tuner X.\n    "
+        }
+    ],
+    "enums": [],
+    "instanceMethods": [
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.Pigeon3"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.Pigeon3",
+            "functionName": "clear_sticky_faults",
+            "returnType": "None",
+            "tooltip": "Clears the device's sticky faults, which are the problems that it remembers having until\n    they are cleared. Phoenix Tuner X shows them."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.Pigeon3"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.Pigeon3",
+            "functionName": "get_acceleration_x",
+            "returnType": "float",
+            "tooltip": "Returns the acceleration in the x direction, in g, including gravity."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.Pigeon3"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.Pigeon3",
+            "functionName": "get_acceleration_y",
+            "returnType": "float",
+            "tooltip": "Returns the acceleration in the y direction, in g, including gravity."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.Pigeon3"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.Pigeon3",
+            "functionName": "get_acceleration_z",
+            "returnType": "float",
+            "tooltip": "Returns the acceleration in the z direction, in g, including gravity."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.Pigeon3"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.Pigeon3",
+            "functionName": "get_angular_velocity_x",
+            "returnType": "float",
+            "tooltip": "Returns how fast the robot is turning around the x axis, in degrees per second."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.Pigeon3"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.Pigeon3",
+            "functionName": "get_angular_velocity_y",
+            "returnType": "float",
+            "tooltip": "Returns how fast the robot is turning around the y axis, in degrees per second."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.Pigeon3"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.Pigeon3",
+            "functionName": "get_angular_velocity_z",
+            "returnType": "float",
+            "tooltip": "Returns how fast the robot is turning around the z axis, which is how fast the yaw is\n    changing, in degrees per second."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.Pigeon3"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.Pigeon3",
+            "functionName": "get_pitch",
+            "isCommon": true,
+            "returnType": "float",
+            "tooltip": "Returns the pitch, in degrees."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.Pigeon3"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.Pigeon3",
+            "functionName": "get_roll",
+            "isCommon": true,
+            "returnType": "float",
+            "tooltip": "Returns the roll, in degrees."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.Pigeon3"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.Pigeon3",
+            "functionName": "get_rotation2d",
+            "isCommon": true,
+            "returnType": "wpimath.Rotation2d",
+            "tooltip": "Returns the direction that the robot is facing as a Rotation2d, for field-relative driving\n    and odometry."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.Pigeon3"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.Pigeon3",
+            "functionName": "get_yaw",
+            "isCommon": true,
+            "returnType": "float",
+            "tooltip": "Returns the direction that the robot is facing, in degrees. It goes up when the robot turns\n    counterclockwise, and it keeps counting past 360."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.Pigeon3"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.Pigeon3",
+            "functionName": "is_connected",
+            "returnType": "bool",
+            "tooltip": "Returns whether the robot is hearing from the device on the CAN bus."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.Pigeon3"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.Pigeon3",
+            "functionName": "reset_yaw",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Makes the direction that the robot is facing now 0 degrees."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.Pigeon3"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "yaw",
+                    "type": "float"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "pitch",
+                    "type": "float"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "roll",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.Pigeon3",
+            "functionName": "set_mount_pose",
+            "returnType": "None",
+            "tooltip": "Sets which way the Pigeon is mounted on the robot, so that its angles are the robot's. This\n    is saved on the Pigeon, and replaces the mount calibration from Phoenix Tuner X. Use the\n    calibration in Phoenix Tuner X to find the angles.\n\n    :param yaw:   The yaw of the Pigeon on the robot, in degrees.\n    :param pitch: The pitch of the Pigeon on the robot, in degrees.\n    :param roll:  The roll of the Pigeon on the robot, in degrees.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.Pigeon3"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "yaw",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.Pigeon3",
+            "functionName": "set_yaw",
+            "returnType": "None",
+            "tooltip": "Changes what direction the Pigeon thinks that the robot is facing.\n\n    :param yaw: The direction that it is facing now, in degrees.\n    "
+        }
+    ],
+    "instanceVariables": [],
+    "isComponent": true,
+    "moduleName": "phoenix6_blocks",
+    "staticMethods": []
+}

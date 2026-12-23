@@ -1,0 +1,138 @@
+{
+  "moduleType": "opmode",
+  "moduleId": "8;rx+vn:u}zegDN3-ofp",
+  "blocks": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "mrc_opmode_details",
+          "id": "=e/uYm3id(iGc)H^m[6`",
+          "x": 10,
+          "y": 10,
+          "deletable": false,
+          "fields": {
+            "TYPE": "Teleop",
+            "ENABLED": true,
+            "NAME": "",
+            "GROUP": "",
+            "DESCRIPTION": "Drive the robot using the left stick on the gamepad"
+          }
+        },
+        {
+          "type": "mrc_class_method_def",
+          "id": "TN/KmO`)8=LH[gHaIIV-",
+          "x": 30,
+          "y": 150,
+          "deletable": false,
+          "editable": false,
+          "extraState": {
+            "methodId": "TN/KmO`)8=LH[gHaIIV-",
+            "canChangeSignature": false,
+            "canBeCalledWithinClass": false,
+            "canBeCalledOutsideClass": false,
+            "returnType": "None",
+            "params": [],
+            "pythonMethodName": "__init__"
+          },
+          "fields": {
+            "NAME": "init"
+          }
+        },
+        {
+          "type": "mrc_class_method_def",
+          "id": "qAfdVc.1cz|91xfjKw*|",
+          "x": 30,
+          "y": 230,
+          "editable": false,
+          "extraState": {
+            "methodId": "qAfdVc.1cz|91xfjKw*|",
+            "canChangeSignature": false,
+            "canBeCalledWithinClass": false,
+            "canBeCalledOutsideClass": false,
+            "returnType": "None",
+            "params": []
+          },
+          "fields": {
+            "NAME": "periodic"
+          },
+          "inputs": {
+            "STACK": {
+              "block": {
+                "type": "mrc_call_python_function",
+                "id": "N]Grk?r;75}:u?9lS5X6",
+                "extraState": {
+                  "functionKind": "instance_mechanism",
+                  "returnType": "None",
+                  "args": [
+                    {
+                      "name": "forward",
+                      "type": ""
+                    },
+                    {
+                      "name": "left",
+                      "type": ""
+                    }
+                  ],
+                  "actualFunctionName": "arcade_drive",
+                  "methodId": "o/_N[82*(K,BBbx3Uv@c",
+                  "mechanismId": "x+_h.AOCEsy3hs;qaTi|",
+                  "mechanismClassName": "drive_train.DriveTrain"
+                },
+                "fields": {
+                  "MECHANISM_NAME": "drive",
+                  "FUNC": "arcade_drive"
+                },
+                "inputs": {
+                  "ARG0": {
+                    "block": {
+                      "type": "math_single",
+                      "id": "RVjT)6xG2iwTY/aP9D#H",
+                      "fields": {
+                        "OP": "NEG"
+                      },
+                      "inputs": {
+                        "NUM": {
+                          "shadow": {
+                            "type": "math_number",
+                            "id": "CxU4/;!^p45;y$7@d[Cq",
+                            "fields": {
+                              "NUM": 9
+                            }
+                          },
+                          "block": {
+                            "type": "mrc_gamepad_analog",
+                            "id": "]+AG})wc_p/bWFV48p-~",
+                            "fields": {
+                              "GAMEPAD_PORT": "0",
+                              "GAMEPAD_AXIS": "LEFT_STICK_Y"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ARG1": {
+                    "block": {
+                      "type": "mrc_gamepad_analog",
+                      "id": "WV=7+-9Oe0O@QN3l])Gr",
+                      "fields": {
+                        "GAMEPAD_PORT": "0",
+                        "GAMEPAD_AXIS": "LEFT_STICK_X"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "mechanisms": [],
+  "components": [],
+  "privateComponents": [],
+  "events": [],
+  "methods": []
+}

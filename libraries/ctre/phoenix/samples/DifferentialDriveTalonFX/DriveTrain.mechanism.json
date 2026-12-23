@@ -1,0 +1,447 @@
+{
+  "moduleType": "mechanism",
+  "moduleId": "z#Va7FSZv.i/$c+SaGAd",
+  "blocks": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "mrc_class_method_def",
+          "id": "hI6cp42+PXLAnTvF,lfW",
+          "x": 10,
+          "y": 170,
+          "deletable": false,
+          "editable": false,
+          "extraState": {
+            "methodId": "hI6cp42+PXLAnTvF,lfW",
+            "canChangeSignature": false,
+            "canBeCalledWithinClass": false,
+            "canBeCalledOutsideClass": false,
+            "returnType": "None",
+            "params": [],
+            "pythonMethodName": "__init__"
+          },
+          "fields": {
+            "NAME": "init"
+          },
+          "inputs": {
+            "STACK": {
+              "block": {
+                "type": "mrc_call_python_function",
+                "id": "oEptiT^]~5kzX,h#P!MM",
+                "extraState": {
+                  "functionKind": "instance_component",
+                  "returnType": "None",
+                  "args": [
+                    {
+                      "name": "is_inverted",
+                      "type": "bool"
+                    }
+                  ],
+                  "tooltip": "Makes the motor turn the opposite way, so that a positive throttle or setpoint turns it\n    backward. A motor that isn't inverted turns counterclockwise for a positive throttle, as seen\n    from the front of the motor. It has no effect on a motor that follows another one: to invert a\n    follower, use follow.\n\n    :param is_inverted: True to turn the motor the opposite way.\n    ",
+                  "componentId": "wB$cP/~A9FjEv?_Ou=L-",
+                  "componentName": "left_motor",
+                  "componentClassName": "phoenix6_blocks.TalonFX"
+                },
+                "fields": {
+                  "COMPONENT_NAME": "left_motor",
+                  "FUNC": "set_inverted"
+                },
+                "inputs": {
+                  "ARG0": {
+                    "block": {
+                      "type": "logic_boolean",
+                      "id": "JSJOwhrnym,`O(SOJ6T#",
+                      "fields": {
+                        "BOOL": "TRUE"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "mrc_mechanism_component_holder",
+          "id": "/*(|9Tm0[+^6B[=zph`?",
+          "x": 10,
+          "y": 10,
+          "deletable": false,
+          "editable": false,
+          "extraState": {
+            "hideMechanisms": true
+          },
+          "inputs": {
+            "COMPONENTS": {
+              "block": {
+                "type": "mrc_component",
+                "id": "wB$cP/~A9FjEv?_Ou=L-",
+                "extraState": {
+                  "componentId": "wB$cP/~A9FjEv?_Ou=L-",
+                  "params": [
+                    {
+                      "name": "talon_fx",
+                      "type": "SYSTEMCORE_BUILTIN_CAN_PORT__CAN_DEVICE_ID",
+                      "defaultValue": "0__1"
+                    }
+                  ],
+                  "importModule": "phoenix6_blocks",
+                  "className": "phoenix6_blocks.TalonFX",
+                  "tooltip": "Creates a Talon FX, the motor controller in Kraken and Falcon motors, and resets it to its\n    default settings, so that it only has the settings that the robot code gives it.\n\n    :param can_port:  The CAN bus that the Talon FX is connected to.\n    :param device_id: The CAN device id of the Talon FX, set with Phoenix Tuner X.\n    "
+                },
+                "fields": {
+                  "NAME": "left_motor",
+                  "TYPE": "TalonFX"
+                },
+                "next": {
+                  "block": {
+                    "type": "mrc_component",
+                    "id": "PoQ*pq7/?6DUzUY**ld!",
+                    "extraState": {
+                      "componentId": "PoQ*pq7/?6DUzUY**ld!",
+                      "params": [
+                        {
+                          "name": "talon_fx",
+                          "type": "SYSTEMCORE_BUILTIN_CAN_PORT__CAN_DEVICE_ID",
+                          "defaultValue": "0__1"
+                        }
+                      ],
+                      "importModule": "phoenix6_blocks",
+                      "className": "phoenix6_blocks.TalonFX",
+                      "tooltip": "Creates a Talon FX, the motor controller in Kraken and Falcon motors, and resets it to its\n    default settings, so that it only has the settings that the robot code gives it.\n\n    :param can_port:  The CAN bus that the Talon FX is connected to.\n    :param device_id: The CAN device id of the Talon FX, set with Phoenix Tuner X.\n    "
+                    },
+                    "fields": {
+                      "NAME": "right_motor",
+                      "TYPE": "TalonFX"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "mrc_class_method_def",
+          "id": "o/_N[82*(K,BBbx3Uv@c",
+          "x": 10,
+          "y": 250,
+          "extraState": {
+            "methodId": "o/_N[82*(K,BBbx3Uv@c",
+            "canChangeSignature": true,
+            "canBeCalledWithinClass": true,
+            "canBeCalledOutsideClass": true,
+            "returnType": "None",
+            "params": [
+              {
+                "name": "forward",
+                "type": ""
+              },
+              {
+                "name": "left",
+                "type": ""
+              }
+            ]
+          },
+          "fields": {
+            "NAME": "arcade_drive",
+            "PARAM_forward": "forward",
+            "PARAM_left": "left"
+          },
+          "inputs": {
+            "STACK": {
+              "block": {
+                "type": "mrc_call_python_function",
+                "id": "=]ilqn1Kk7|DyZoF+Sn0",
+                "extraState": {
+                  "functionKind": "instance_component",
+                  "returnType": "None",
+                  "args": [
+                    {
+                      "name": "throttle",
+                      "type": "float"
+                    }
+                  ],
+                  "tooltip": "Runs the motor at a fraction of full power.\n\n    :param throttle: The throttle, from -1.0 for full reverse to 1.0 for full forward.\n    ",
+                  "componentId": "wB$cP/~A9FjEv?_Ou=L-",
+                  "componentName": "left_motor",
+                  "componentClassName": "phoenix6_blocks.TalonFX"
+                },
+                "fields": {
+                  "COMPONENT_NAME": "left_motor",
+                  "FUNC": "set_throttle"
+                },
+                "inputs": {
+                  "ARG0": {
+                    "block": {
+                      "type": "math_arithmetic",
+                      "id": "FK6/6`{8dazs8vmxxu[M",
+                      "fields": {
+                        "OP": "ADD"
+                      },
+                      "inputs": {
+                        "A": {
+                          "shadow": {
+                            "type": "math_number",
+                            "id": "ks2/nH@~SG4x0NDV.uMX",
+                            "fields": {
+                              "NUM": 1
+                            }
+                          },
+                          "block": {
+                            "type": "mrc_get_parameter",
+                            "id": "d:6[_hl3~4Tz#bT?=oxp",
+                            "fields": {
+                              "PARAMETER_NAME": "forward"
+                            }
+                          }
+                        },
+                        "B": {
+                          "shadow": {
+                            "type": "math_number",
+                            "id": "zhbz~/Dqcg8gsA1:vJ|,",
+                            "fields": {
+                              "NUM": 1
+                            }
+                          },
+                          "block": {
+                            "type": "mrc_get_parameter",
+                            "id": "aq}qN]f-^DkDB,WJ~hsb",
+                            "fields": {
+                              "PARAMETER_NAME": "left"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "mrc_call_python_function",
+                    "id": "@Q+cxTIdng7;^42!K_ka",
+                    "extraState": {
+                      "functionKind": "instance_component",
+                      "returnType": "None",
+                      "args": [
+                        {
+                          "name": "throttle",
+                          "type": "float"
+                        }
+                      ],
+                      "tooltip": "Runs the motor at a fraction of full power.\n\n    :param throttle: The throttle, from -1.0 for full reverse to 1.0 for full forward.\n    ",
+                      "componentId": "PoQ*pq7/?6DUzUY**ld!",
+                      "componentName": "right_motor",
+                      "componentClassName": "phoenix6_blocks.TalonFX"
+                    },
+                    "fields": {
+                      "COMPONENT_NAME": "right_motor",
+                      "FUNC": "set_throttle"
+                    },
+                    "inputs": {
+                      "ARG0": {
+                        "block": {
+                          "type": "math_arithmetic",
+                          "id": "Ni~Qri+P!qJy6iO=JB:_",
+                          "fields": {
+                            "OP": "MINUS"
+                          },
+                          "inputs": {
+                            "A": {
+                              "shadow": {
+                                "type": "math_number",
+                                "id": "ks2/nH@~SG4x0NDV.uMX",
+                                "fields": {
+                                  "NUM": 1
+                                }
+                              },
+                              "block": {
+                                "type": "mrc_get_parameter",
+                                "id": "P.=2VqG.QW/HOD{CPF?$",
+                                "fields": {
+                                  "PARAMETER_NAME": "forward"
+                                }
+                              }
+                            },
+                            "B": {
+                              "shadow": {
+                                "type": "math_number",
+                                "id": "zhbz~/Dqcg8gsA1:vJ|,",
+                                "fields": {
+                                  "NUM": 1
+                                }
+                              },
+                              "block": {
+                                "type": "mrc_get_parameter",
+                                "id": "#z9{6F*eWhPtO$@:cwsW",
+                                "fields": {
+                                  "PARAMETER_NAME": "left"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "mrc_class_method_def",
+          "id": "9kc5CgF5oyJpKM5G))VI",
+          "x": 10,
+          "y": 430,
+          "extraState": {
+            "methodId": "9kc5CgF5oyJpKM5G))VI",
+            "canChangeSignature": true,
+            "canBeCalledWithinClass": true,
+            "canBeCalledOutsideClass": true,
+            "returnType": "None",
+            "params": []
+          },
+          "fields": {
+            "NAME": "stop"
+          },
+          "inputs": {
+            "STACK": {
+              "block": {
+                "type": "mrc_call_python_function",
+                "id": "/uK`-!{v-FYmtEKl}:8]",
+                "extraState": {
+                  "functionKind": "instance_component",
+                  "returnType": "None",
+                  "args": [
+                    {
+                      "name": "throttle",
+                      "type": "float"
+                    }
+                  ],
+                  "tooltip": "Runs the motor at a fraction of full power.\n\n    :param throttle: The throttle, from -1.0 for full reverse to 1.0 for full forward.\n    ",
+                  "componentId": "wB$cP/~A9FjEv?_Ou=L-",
+                  "componentName": "left_motor",
+                  "componentClassName": "phoenix6_blocks.TalonFX"
+                },
+                "fields": {
+                  "COMPONENT_NAME": "left_motor",
+                  "FUNC": "set_throttle"
+                },
+                "inputs": {
+                  "ARG0": {
+                    "block": {
+                      "type": "math_number",
+                      "id": "MGf.:.W)_P+{BP3![tV?",
+                      "fields": {
+                        "NUM": 0
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "mrc_call_python_function",
+                    "id": "|=^F[4WaiUCuU{H8o:Pp",
+                    "extraState": {
+                      "functionKind": "instance_component",
+                      "returnType": "None",
+                      "args": [
+                        {
+                          "name": "throttle",
+                          "type": "float"
+                        }
+                      ],
+                      "tooltip": "Runs the motor at a fraction of full power.\n\n    :param throttle: The throttle, from -1.0 for full reverse to 1.0 for full forward.\n    ",
+                      "componentId": "PoQ*pq7/?6DUzUY**ld!",
+                      "componentName": "right_motor",
+                      "componentClassName": "phoenix6_blocks.TalonFX"
+                    },
+                    "fields": {
+                      "COMPONENT_NAME": "right_motor",
+                      "FUNC": "set_throttle"
+                    },
+                    "inputs": {
+                      "ARG0": {
+                        "block": {
+                          "type": "math_number",
+                          "id": ",*O~j`YtjpNFeUV*,4*/",
+                          "fields": {
+                            "NUM": 0
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "mechanisms": [],
+  "components": [
+    {
+      "componentId": "wB$cP/~A9FjEv?_Ou=L-",
+      "name": "left_motor",
+      "className": "phoenix6_blocks.TalonFX",
+      "args": [
+        {
+          "name": "talon_fx",
+          "type": "SYSTEMCORE_BUILTIN_CAN_PORT__CAN_DEVICE_ID",
+          "defaultValue": "0__1"
+        }
+      ]
+    },
+    {
+      "componentId": "PoQ*pq7/?6DUzUY**ld!",
+      "name": "right_motor",
+      "className": "phoenix6_blocks.TalonFX",
+      "args": [
+        {
+          "name": "talon_fx",
+          "type": "SYSTEMCORE_BUILTIN_CAN_PORT__CAN_DEVICE_ID",
+          "defaultValue": "0__1"
+        }
+      ]
+    }
+  ],
+  "privateComponents": [],
+  "events": [],
+  "methods": [
+    {
+      "methodId": "o/_N[82*(K,BBbx3Uv@c",
+      "visibleName": "arcade_drive",
+      "pythonName": "arcade_drive",
+      "returnType": "None",
+      "args": [
+        {
+          "name": "self",
+          "type": ""
+        },
+        {
+          "name": "forward",
+          "type": ""
+        },
+        {
+          "name": "left",
+          "type": ""
+        }
+      ]
+    },
+    {
+      "methodId": "9kc5CgF5oyJpKM5G))VI",
+      "visibleName": "stop",
+      "pythonName": "stop",
+      "returnType": "None",
+      "args": [
+        {
+          "name": "self",
+          "type": ""
+        }
+      ]
+    }
+  ]
+}

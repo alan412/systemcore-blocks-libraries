@@ -1,0 +1,269 @@
+{
+    "className": "phoenix6_blocks.CANdi",
+    "classVariables": [],
+    "constructors": [
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "can_port",
+                    "type": "wpilib.CANPort"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "device_id",
+                    "type": "int"
+                }
+            ],
+            "componentArgs": [
+                {
+                    "defaultValue": "0__1",
+                    "name": "candi",
+                    "type": "SYSTEMCORE_BUILTIN_CAN_PORT__CAN_DEVICE_ID"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "__init__",
+            "isComponent": true,
+            "returnType": "phoenix6_blocks.CANdi",
+            "tooltip": "Creates a CANdi, which connects switches and encoders to the CAN bus, and resets it to its\n    default settings, so that it only has the settings that the robot code gives it.\n\n    :param can_port:  The CAN bus that the CANdi is connected to.\n    :param device_id: The CAN device id of the CANdi, set with Phoenix Tuner X.\n    "
+        }
+    ],
+    "enums": [],
+    "instanceMethods": [
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdi"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "clear_sticky_faults",
+            "returnType": "None",
+            "tooltip": "Clears the device's sticky faults, which are the problems that it remembers having until\n    they are cleared. Phoenix Tuner X shows them."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdi"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "get_pwm1_position",
+            "returnType": "float",
+            "tooltip": "Returns the position of a PWM encoder, like a Through Bore Encoder, on the signal 1 input, in\n    rotations."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdi"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "get_pwm1_velocity",
+            "returnType": "float",
+            "tooltip": "Returns the velocity of a PWM encoder on the signal 1 input, in rotations per second."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdi"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "get_pwm2_position",
+            "returnType": "float",
+            "tooltip": "Returns the position of a PWM encoder, like a Through Bore Encoder, on the signal 2 input, in\n    rotations."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdi"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "get_pwm2_velocity",
+            "returnType": "float",
+            "tooltip": "Returns the velocity of a PWM encoder on the signal 2 input, in rotations per second."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdi"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "get_quadrature_position",
+            "returnType": "float",
+            "tooltip": "Returns the position of a quadrature encoder that is connected to both signal inputs, in\n    rotations."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdi"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "get_quadrature_velocity",
+            "returnType": "float",
+            "tooltip": "Returns the velocity of a quadrature encoder that is connected to both signal inputs, in\n    rotations per second."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdi"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "get_s1_state",
+            "returnType": "phoenix6.signals.S1StateValue",
+            "tooltip": "Returns whether the signal 1 input is HIGH, LOW, or FLOATING, which is not connected."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdi"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "get_s2_state",
+            "returnType": "phoenix6.signals.S2StateValue",
+            "tooltip": "Returns whether the signal 2 input is HIGH, LOW, or FLOATING, which is not connected."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdi"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "is_connected",
+            "returnType": "bool",
+            "tooltip": "Returns whether the robot is hearing from the device on the CAN bus."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdi"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "is_s1_closed",
+            "isCommon": true,
+            "returnType": "bool",
+            "tooltip": "Returns whether the switch on the signal 1 input is closed."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdi"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "is_s2_closed",
+            "isCommon": true,
+            "returnType": "bool",
+            "tooltip": "Returns whether the switch on the signal 2 input is closed."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdi"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "edges_per_rotation",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "set_quadrature_edges_per_rotation",
+            "returnType": "None",
+            "tooltip": "Sets the number of edges for each rotation of a quadrature encoder, which is 4 times its\n    cycles per rotation. The default is 4096.\n\n    :param edges_per_rotation: The number of edges for each rotation.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdi"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "position",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "set_quadrature_position",
+            "returnType": "None",
+            "tooltip": "Changes what get_quadrature_position returns.\n\n    :param position: The position that it is at now, in rotations.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdi"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "close_state",
+                    "type": "phoenix6.signals.S1CloseStateValue"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "set_s1_close_state",
+            "returnType": "None",
+            "tooltip": "Sets when is_s1_closed is true. The default is CLOSE_WHEN_NOT_FLOATING, which works for a\n    switch that connects the signal 1 input to either ground or power.\n\n    :param close_state: The state of the input that counts as closed.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdi"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "close_state",
+                    "type": "phoenix6.signals.S2CloseStateValue"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdi",
+            "functionName": "set_s2_close_state",
+            "returnType": "None",
+            "tooltip": "Sets when is_s2_closed is true. The default is CLOSE_WHEN_NOT_FLOATING, which works for a\n    switch that connects the signal 2 input to either ground or power.\n\n    :param close_state: The state of the input that counts as closed.\n    "
+        }
+    ],
+    "instanceVariables": [],
+    "isComponent": true,
+    "moduleName": "phoenix6_blocks",
+    "staticMethods": []
+}

@@ -1,0 +1,125 @@
+{
+  "moduleType": "robot",
+  "moduleId": "l:c/YOjq+ym1f9HV{p`@",
+  "blocks": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "mrc_class_method_def",
+          "id": "ZMGP$v*kGQ4R.]CQ9H?7",
+          "x": 10,
+          "y": 150,
+          "deletable": false,
+          "editable": false,
+          "extraState": {
+            "methodId": "ZMGP$v*kGQ4R.]CQ9H?7",
+            "canChangeSignature": false,
+            "canBeCalledWithinClass": false,
+            "canBeCalledOutsideClass": false,
+            "returnType": "None",
+            "params": [],
+            "pythonMethodName": "__init__"
+          },
+          "fields": {
+            "NAME": "init"
+          }
+        },
+        {
+          "type": "mrc_mechanism_component_holder",
+          "id": "7SlB0,gkrerov}HDs3NS",
+          "x": 10,
+          "y": 10,
+          "deletable": false,
+          "editable": false,
+          "extraState": {
+            "hidePrivateComponents": true
+          },
+          "inputs": {
+            "MECHANISMS": {
+              "block": {
+                "type": "mrc_mechanism",
+                "id": "x+_h.AOCEsy3hs;qaTi|",
+                "extraState": {
+                  "mechanismModuleId": "z#Va7FSZv.i/$c+SaGAd",
+                  "mechanismId": "x+_h.AOCEsy3hs;qaTi|",
+                  "parameters": [
+                    {
+                      "name": "talon_fx",
+                      "type": "SYSTEMCORE_BUILTIN_CAN_PORT__CAN_DEVICE_ID",
+                      "defaultValue": "0__1",
+                      "componentId": "wB$cP/~A9FjEv?_Ou=L-",
+                      "componentName": "left_motor",
+                      "componentArgsIndex": 0
+                    },
+                    {
+                      "name": "talon_fx",
+                      "type": "SYSTEMCORE_BUILTIN_CAN_PORT__CAN_DEVICE_ID",
+                      "defaultValue": "0__1",
+                      "componentId": "PoQ*pq7/?6DUzUY**ld!",
+                      "componentName": "right_motor",
+                      "componentArgsIndex": 0
+                    }
+                  ],
+                  "importModule": "drive_train"
+                },
+                "fields": {
+                  "NAME": "drive",
+                  "TYPE": "DriveTrain"
+                },
+                "inputs": {
+                  "ARG0": {
+                    "block": {
+                      "type": "mrc_port",
+                      "extraState": {
+                        "portTypes": [
+                          "SYSTEMCORE_BUILTIN_CAN_PORT",
+                          "CAN_DEVICE_ID"
+                        ]
+                      },
+                      "fields": {
+                        "TYPE_0": "can",
+                        "PORT_NUM_0": "0",
+                        "TYPE_1": "device",
+                        "PORT_NUM_1": "1"
+                      }
+                    }
+                  },
+                  "ARG1": {
+                    "block": {
+                      "type": "mrc_port",
+                      "extraState": {
+                        "portTypes": [
+                          "SYSTEMCORE_BUILTIN_CAN_PORT",
+                          "CAN_DEVICE_ID"
+                        ]
+                      },
+                      "fields": {
+                        "TYPE_0": "can",
+                        "PORT_NUM_0": "0",
+                        "TYPE_1": "device",
+                        "PORT_NUM_1": "2"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "mechanisms": [
+    {
+      "moduleId": "z#Va7FSZv.i/$c+SaGAd",
+      "mechanismId": "x+_h.AOCEsy3hs;qaTi|",
+      "name": "drive",
+      "className": "drive_train.DriveTrain"
+    }
+  ],
+  "components": [],
+  "privateComponents": [],
+  "events": [],
+  "methods": []
+}

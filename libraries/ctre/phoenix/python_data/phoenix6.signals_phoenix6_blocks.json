@@ -1,0 +1,196 @@
+{
+    "aliases": {},
+    "classes": [],
+    "modules": [
+        {
+            "enums": [
+                {
+                    "enumClassName": "phoenix6.signals.BrushedMotorWiringValue",
+                    "enumValues": [
+                        "LEADS_A_AND_B",
+                        "LEADS_A_AND_C",
+                        "LEADS_B_AND_C"
+                    ],
+                    "moduleName": "phoenix6.signals",
+                    "tooltip": "\n    If a brushed motor is selected with Motor Arrangement, this config determines\n    which of three leads to use.\n    "
+                },
+                {
+                    "enumClassName": "phoenix6.signals.GravityTypeValue",
+                    "enumValues": [
+                        "ARM_COSINE",
+                        "ELEVATOR_STATIC"
+                    ],
+                    "moduleName": "phoenix6.signals",
+                    "tooltip": "\n    Gravity feedforward/feedback type.\n\n    This determines the type of the gravity feedforward/feedback.\n\n    Choose Elevator_Static for systems where the gravity feedforward is constant,\n    such as an elevator. The gravity feedforward output will always have the same\n    sign.\n\n    Choose Arm_Cosine for systems where the gravity feedback is dependent on the\n    angular position of the mechanism, such as an arm. The gravity feedback output\n    will vary depending on the mechanism angular position. Note that the sensor\n    offset and ratios must be configured so that the sensor reports a position of 0\n    when the mechanism is horizonal (parallel to the ground), and the reported\n    sensor position is 1:1 with the mechanism.\n    "
+                },
+                {
+                    "enumClassName": "phoenix6.signals.MagnetHealthValue",
+                    "enumValues": [
+                        "GREEN",
+                        "INVALID",
+                        "ORANGE",
+                        "RED"
+                    ],
+                    "moduleName": "phoenix6.signals",
+                    "tooltip": "\n    Magnet health as measured by CANcoder\u00ae.\n\n    Red indicates too close or too far, Orange is adequate but with reduced\n    accuracy, green is ideal. Invalid means the accuracy cannot be determined.\n    "
+                },
+                {
+                    "enumClassName": "phoenix6.signals.MotorArrangementValue",
+                    "enumValues": [
+                        "BRUSHED_DC",
+                        "CUSTOM_BRUSHLESS",
+                        "DISABLED",
+                        "MINION_JST",
+                        "NEO550_JST",
+                        "NEO_JST",
+                        "VORTEX_JST"
+                    ],
+                    "moduleName": "phoenix6.signals",
+                    "tooltip": "\n    Selects the motor and motor connections used with Talon.\n\n    This setting determines what kind of motor and sensors are used with the Talon.\n    This also determines what signals are used on the JST and Gadgeteer port.\n\n    Motor drive will not function correctly if this setting does not match the\n    physical setup.\n    "
+                },
+                {
+                    "enumClassName": "phoenix6.signals.NeutralModeValue",
+                    "enumValues": [
+                        "BRAKE",
+                        "COAST"
+                    ],
+                    "moduleName": "phoenix6.signals",
+                    "tooltip": "\n    The state of the motor controller bridge when output is neutral or disabled.\n    "
+                },
+                {
+                    "enumClassName": "phoenix6.signals.S1CloseStateValue",
+                    "enumValues": [
+                        "CLOSE_WHEN_FLOATING",
+                        "CLOSE_WHEN_HIGH",
+                        "CLOSE_WHEN_LOW",
+                        "CLOSE_WHEN_NOT_FLOATING",
+                        "CLOSE_WHEN_NOT_HIGH",
+                        "CLOSE_WHEN_NOT_LOW"
+                    ],
+                    "moduleName": "phoenix6.signals",
+                    "tooltip": "\n    What value the Signal 1 input (S1IN) needs to be for the CTR Electronics CANdi\u00ae\n    to detect as Closed.\n\n    Devices using the S1 input as a remote limit switch will treat the switch as\n    closed when the S1 input is this state.\n    "
+                },
+                {
+                    "enumClassName": "phoenix6.signals.S1StateValue",
+                    "enumValues": [
+                        "FLOATING",
+                        "HIGH",
+                        "LOW"
+                    ],
+                    "moduleName": "phoenix6.signals",
+                    "tooltip": "\n    State of the Signal 1 input (S1IN).\n    "
+                },
+                {
+                    "enumClassName": "phoenix6.signals.S2CloseStateValue",
+                    "enumValues": [
+                        "CLOSE_WHEN_FLOATING",
+                        "CLOSE_WHEN_HIGH",
+                        "CLOSE_WHEN_LOW",
+                        "CLOSE_WHEN_NOT_FLOATING",
+                        "CLOSE_WHEN_NOT_HIGH",
+                        "CLOSE_WHEN_NOT_LOW"
+                    ],
+                    "moduleName": "phoenix6.signals",
+                    "tooltip": "\n    What value the Signal 2 input (S2IN) needs to be for the CTR Electronics CANdi\u00ae\n    to detect as Closed.\n\n    Devices using the S2 input as a remote limit switch will treat the switch as\n    closed when the S2 input is this state.\n    "
+                },
+                {
+                    "enumClassName": "phoenix6.signals.S2StateValue",
+                    "enumValues": [
+                        "FLOATING",
+                        "HIGH",
+                        "LOW"
+                    ],
+                    "moduleName": "phoenix6.signals",
+                    "tooltip": "\n    State of the Signal 2 input (S2IN).\n    "
+                },
+                {
+                    "enumClassName": "phoenix6.signals.StripTypeValue",
+                    "enumValues": [
+                        "BRG",
+                        "BRGW",
+                        "GRB",
+                        "GRBW",
+                        "RGB",
+                        "RGBW"
+                    ],
+                    "moduleName": "phoenix6.signals",
+                    "tooltip": "\n    The type of LEDs that are being controlled.\n    "
+                },
+                {
+                    "enumClassName": "phoenix6.signals.UpdateModeValue",
+                    "enumValues": [
+                        "LONG_RANGE_USER_FREQ",
+                        "SHORT_RANGE100_HZ",
+                        "SHORT_RANGE_USER_FREQ"
+                    ],
+                    "moduleName": "phoenix6.signals",
+                    "tooltip": "\n    Update mode of the CANrange\u00ae. The CANrange\u00ae supports short-range and long-range\n    detection at various update frequencies.\n    "
+                }
+            ],
+            "functions": [],
+            "moduleName": "phoenix6.signals",
+            "moduleVariables": []
+        },
+        {
+            "enums": [],
+            "functions": [],
+            "moduleName": "phoenix6.signals.spn_enums",
+            "moduleVariables": []
+        },
+        {
+            "enums": [],
+            "functions": [],
+            "moduleName": "phoenix6_blocks",
+            "moduleVariables": []
+        },
+        {
+            "enums": [],
+            "functions": [],
+            "moduleName": "phoenix6_blocks.cancoder",
+            "moduleVariables": []
+        },
+        {
+            "enums": [],
+            "functions": [],
+            "moduleName": "phoenix6_blocks.candi",
+            "moduleVariables": []
+        },
+        {
+            "enums": [],
+            "functions": [],
+            "moduleName": "phoenix6_blocks.candle",
+            "moduleVariables": []
+        },
+        {
+            "enums": [],
+            "functions": [],
+            "moduleName": "phoenix6_blocks.canrange",
+            "moduleVariables": []
+        },
+        {
+            "enums": [],
+            "functions": [],
+            "moduleName": "phoenix6_blocks.pigeon2",
+            "moduleVariables": []
+        },
+        {
+            "enums": [],
+            "functions": [],
+            "moduleName": "phoenix6_blocks.pigeon3",
+            "moduleVariables": []
+        },
+        {
+            "enums": [],
+            "functions": [],
+            "moduleName": "phoenix6_blocks.talon_fx",
+            "moduleVariables": []
+        },
+        {
+            "enums": [],
+            "functions": [],
+            "moduleName": "phoenix6_blocks.talon_fxs",
+            "moduleVariables": []
+        }
+    ],
+    "subclasses": {}
+}

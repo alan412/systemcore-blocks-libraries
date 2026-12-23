@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phoenix6_blocks"
+version = "1.0.0"
+description = "CTR Electronics Phoenix 6 devices made easier to use from the SystemCore blocks interface"
+requires-python = ">=3.12"
+license = {text = "BSD-3-Clause"}
+# phoenix6 is in the library's wheels/, downloaded from requirements.txt, which has its version.
+dependencies = ["phoenix6"]
+
+[tool.setuptools]
+packages = ["phoenix6_blocks"]

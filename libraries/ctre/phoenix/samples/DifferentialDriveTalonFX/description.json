@@ -1,0 +1,11 @@
+{
+    "description": "This demonstrates a simple two motor drive using Talon FX motors, like the Kraken X60 or X44, with device ids 1 and 2 on CAN bus 0",
+    "tags": [
+        "differential drive",
+        "drivetrain",
+        "Kraken",
+        "mechanism",
+        "tank drive",
+        "TalonFX"
+    ]
+}

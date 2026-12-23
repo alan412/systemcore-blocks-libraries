@@ -1,0 +1,523 @@
+{
+    "className": "phoenix6_blocks.CANdle",
+    "classVariables": [],
+    "constructors": [
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "can_port",
+                    "type": "wpilib.CANPort"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "device_id",
+                    "type": "int"
+                }
+            ],
+            "componentArgs": [
+                {
+                    "defaultValue": "0__1",
+                    "name": "candle",
+                    "type": "SYSTEMCORE_BUILTIN_CAN_PORT__CAN_DEVICE_ID"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "__init__",
+            "isComponent": true,
+            "returnType": "phoenix6_blocks.CANdle",
+            "tooltip": "Creates a CANdle, an LED controller, and resets it to its default settings, so that it only\n    has the settings that the robot code gives it.\n\n    :param can_port:  The CAN bus that the CANdle is connected to.\n    :param device_id: The CAN device id of the CANdle, set with Phoenix Tuner X.\n    "
+        }
+    ],
+    "enums": [],
+    "instanceMethods": [
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "first_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "last_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "red",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "green",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "blue",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "0",
+                    "name": "slot",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "animate_color_flow",
+            "returnType": "None",
+            "tooltip": "Starts an animation of a color that fills in the LEDs one at a time. It runs until it is\n    stopped or another animation is started in the same slot.\n\n    :param first_led: The first LED. 0 to 7 are on the CANdle, and a strip starts at 8.\n    :param last_led:  The last LED, up to 399.\n    :param red:       The amount of red, from 0 to 255.\n    :param green:     The amount of green, from 0 to 255.\n    :param blue:      The amount of blue, from 0 to 255.\n    :param slot:      The animation slot, 0 to 7. Each slot runs one animation, so use different\n                      slots to run animations on different LEDs at the same time.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "first_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "last_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "red",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "green",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "blue",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "0",
+                    "name": "slot",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "animate_fade",
+            "returnType": "None",
+            "tooltip": "Starts an animation of LEDs that fade in and out. It runs until it is stopped or\n    another animation is started in the same slot.\n\n    :param first_led: The first LED. 0 to 7 are on the CANdle, and a strip starts at 8.\n    :param last_led:  The last LED, up to 399.\n    :param red:       The amount of red, from 0 to 255.\n    :param green:     The amount of green, from 0 to 255.\n    :param blue:      The amount of blue, from 0 to 255.\n    :param slot:      The animation slot, 0 to 7. Each slot runs one animation, so use different\n                      slots to run animations on different LEDs at the same time.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "first_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "last_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "0",
+                    "name": "slot",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "animate_fire",
+            "returnType": "None",
+            "tooltip": "Starts an animation of a flickering fire. It runs until it is stopped or\n    another animation is started in the same slot.\n\n    :param first_led: The first LED. 0 to 7 are on the CANdle, and a strip starts at 8.\n    :param last_led:  The last LED, up to 399.\n    :param slot:      The animation slot, 0 to 7. Each slot runs one animation, so use different\n                      slots to run animations on different LEDs at the same time.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "first_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "last_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "red",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "green",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "blue",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "0",
+                    "name": "slot",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "animate_larson",
+            "returnType": "None",
+            "tooltip": "Starts an animation of a light that bounces back and forth. It runs until it is stopped or\n    another animation is started in the same slot.\n\n    :param first_led: The first LED. 0 to 7 are on the CANdle, and a strip starts at 8.\n    :param last_led:  The last LED, up to 399.\n    :param red:       The amount of red, from 0 to 255.\n    :param green:     The amount of green, from 0 to 255.\n    :param blue:      The amount of blue, from 0 to 255.\n    :param slot:      The animation slot, 0 to 7. Each slot runs one animation, so use different\n                      slots to run animations on different LEDs at the same time.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "first_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "last_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "0",
+                    "name": "slot",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "animate_rainbow",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Starts an animation of a moving rainbow. It runs until it is stopped or\n    another animation is started in the same slot.\n\n    :param first_led: The first LED. 0 to 7 are on the CANdle, and a strip starts at 8.\n    :param last_led:  The last LED, up to 399.\n    :param slot:      The animation slot, 0 to 7. Each slot runs one animation, so use different\n                      slots to run animations on different LEDs at the same time.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "first_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "last_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "0",
+                    "name": "slot",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "animate_rgb_fade",
+            "returnType": "None",
+            "tooltip": "Starts an animation of LEDs that fade between red, green, and blue. It runs until it is\n    stopped or another animation is started in the same slot.\n\n    :param first_led: The first LED. 0 to 7 are on the CANdle, and a strip starts at 8.\n    :param last_led:  The last LED, up to 399.\n    :param slot:      The animation slot, 0 to 7. Each slot runs one animation, so use different\n                      slots to run animations on different LEDs at the same time.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "first_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "last_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "red",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "green",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "blue",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "0",
+                    "name": "slot",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "animate_strobe",
+            "returnType": "None",
+            "tooltip": "Starts an animation of LEDs that flash on and off. It runs until it is stopped or\n    another animation is started in the same slot.\n\n    :param first_led: The first LED. 0 to 7 are on the CANdle, and a strip starts at 8.\n    :param last_led:  The last LED, up to 399.\n    :param red:       The amount of red, from 0 to 255.\n    :param green:     The amount of green, from 0 to 255.\n    :param blue:      The amount of blue, from 0 to 255.\n    :param slot:      The animation slot, 0 to 7. Each slot runs one animation, so use different\n                      slots to run animations on different LEDs at the same time.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "first_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "last_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "red",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "green",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "blue",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "0",
+                    "name": "slot",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "animate_twinkle",
+            "returnType": "None",
+            "tooltip": "Starts an animation of LEDs that twinkle. It runs until it is stopped or\n    another animation is started in the same slot.\n\n    :param first_led: The first LED. 0 to 7 are on the CANdle, and a strip starts at 8.\n    :param last_led:  The last LED, up to 399.\n    :param red:       The amount of red, from 0 to 255.\n    :param green:     The amount of green, from 0 to 255.\n    :param blue:      The amount of blue, from 0 to 255.\n    :param slot:      The animation slot, 0 to 7. Each slot runs one animation, so use different\n                      slots to run animations on different LEDs at the same time.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "clear_sticky_faults",
+            "returnType": "None",
+            "tooltip": "Clears the device's sticky faults, which are the problems that it remembers having until\n    they are cleared. Phoenix Tuner X shows them."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "get_output_current",
+            "returnType": "float",
+            "tooltip": "Returns the current that the LEDs are drawing, in amps."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "get_temperature",
+            "returnType": "float",
+            "tooltip": "Returns the temperature of the CANdle, in degrees Celsius."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "is_connected",
+            "returnType": "bool",
+            "tooltip": "Returns whether the robot is hearing from the device on the CAN bus."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "brightness",
+                    "type": "float"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "set_brightness",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Sets the brightness of all of the LEDs.\n\n    :param brightness: The brightness, from 0.0 to 1.0. The default is 1.0.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "first_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "last_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "red",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "green",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "blue",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "set_color",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Sets LEDs to a color. An animation that is running on them has to be stopped first, with\n    stop_animation.\n\n    :param first_led: The first LED. 0 to 7 are on the CANdle, and a strip starts at 8.\n    :param last_led:  The last LED, up to 399.\n    :param red:       The amount of red, from 0 to 255.\n    :param green:     The amount of green, from 0 to 255.\n    :param blue:      The amount of blue, from 0 to 255.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "strip_type",
+                    "type": "phoenix6.signals.StripTypeValue"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "set_strip_type",
+            "returnType": "None",
+            "tooltip": "Sets the kind of LED strip that is connected to the CANdle. If the colors are wrong, try\n    another one. The default is GRB.\n\n    :param strip_type: The order of the colors in the strip.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "stop_all_animations",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Stops the animations in all of the slots."
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                },
+                {
+                    "defaultValue": "0",
+                    "name": "slot",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "stop_animation",
+            "returnType": "None",
+            "tooltip": "Stops the animation in a slot.\n\n    :param slot: The animation slot, 0 to 7.\n    "
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "phoenix6_blocks.CANdle"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "first_led",
+                    "type": "int"
+                },
+                {
+                    "defaultValue": "",
+                    "name": "last_led",
+                    "type": "int"
+                }
+            ],
+            "declaringClassName": "phoenix6_blocks.CANdle",
+            "functionName": "turn_off",
+            "isCommon": true,
+            "returnType": "None",
+            "tooltip": "Turns LEDs off. An animation that is running on them has to be stopped first, with\n    stop_animation.\n\n    :param first_led: The first LED. 0 to 7 are on the CANdle, and a strip starts at 8.\n    :param last_led:  The last LED, up to 399.\n    "
+        }
+    ],
+    "instanceVariables": [],
+    "isComponent": true,
+    "moduleName": "phoenix6_blocks",
+    "staticMethods": []
+}

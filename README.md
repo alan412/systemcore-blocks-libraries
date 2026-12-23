@@ -9,9 +9,13 @@ A library is a `.blocks_lib` file, which adds blocks, components, and samples to
 
 ## Libraries
 
-| Directory                 | Library      | Toolbox categories                        | Components                    | Samples                               |
-|---------------------------|--------------|-------------------------------------------|-------------------------------|---------------------------------------|
-| `libraries/rev_robotics/` | REV Robotics | A301, CIEColor, ColorMatch, ColorSensorV3 | A301, ColorSensorV3, SparkMax | DifferentialDrive301, MecanumRobot301 |
+| Directory                 | Library        | Toolbox categories                        | Components                                                             | Samples                               |
+|---------------------------|----------------|-------------------------------------------|------------------------------------------------------------------------|---------------------------------------|
+| `libraries/ctre/phoenix/` | CTRE Phoenix 6 |                                           | CANcoder, CANdi, CANdle, CANrange, Pigeon2, Pigeon3, TalonFX, TalonFXS | DifferentialDriveTalonFX              |
+| `libraries/rev_robotics/` | REV Robotics   | A301, CIEColor, ColorMatch, ColorSensorV3 | A301, ColorSensorV3, SparkMax                                          | DifferentialDrive301, MecanumRobot301 |
+
+CTRE Phoenix 6 is for CTR Electronics hardware. See
+[its README](libraries/ctre/phoenix/README.md) for how it is generated from `phoenix6`.
 
 REV Robotics is the REV hardware support that used to be built in to Blocks. See
 [its README](libraries/rev_robotics/README.md) for how it is generated from `robotpy-rev`.
@@ -65,12 +69,13 @@ This repo only uses released versions of Blocks, so that the libraries work with
 teams have. When there is a new
 [release](https://github.com/wpilibsuite/systemcore-blocks-interface/releases):
 
-1. Change the tag in `tools/generator_requirements.txt`. It decides which generator and which version
-   of RobotPy are used.
-2. Change the version in `tools/installer_requirements.txt` to the one in `packaging/versions.sh` in
-   that release.
-3. Change the version of `robotpy-rev` in `libraries/rev_robotics/requirements.txt`, if there is one
+1. Change the tag in `tools/generator_requirements.txt`. It decides which generator and which
+   versions of RobotPy and the RobotPy installer are used.
+2. Change the version of `robotpy-rev` in `libraries/rev_robotics/requirements.txt`, if there is one
    for the new version of RobotPy.
-4. Regenerate REV Robotics as described in [its README](libraries/rev_robotics/README.md).
-5. If a library needs something that is new in the release, change `blocksVersion` in its
+   Do the same for `phoenix6` in `libraries/ctre/phoenix/requirements.txt`.
+3. Regenerate REV Robotics and CTRE Phoenix 6 as described in
+   [REV's README](libraries/rev_robotics/README.md) and
+   [CTRE's README](libraries/ctre/phoenix/README.md).
+4. If a library needs something that is new in the release, change `blocksVersion` in its
    `metadata.json`.
