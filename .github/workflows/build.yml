@@ -1,0 +1,23 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build libraries
+        run: tools/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blocks_libs
+          path: build/*.blocks_lib
+          if-no-files-found: error
