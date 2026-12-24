@@ -28,7 +28,7 @@
             "STACK": {
               "block": {
                 "type": "mrc_call_python_function",
-                "id": "E4w;b-6r]Eop:.h(jhcd",
+                "id": "WV!Yuqavx95c,)WF-]@M",
                 "extraState": {
                   "functionKind": "instance_component",
                   "returnType": "None",
@@ -39,9 +39,10 @@
                     }
                   ],
                   "tooltip": "Common interface for setting the inversion state of the motor controller.\n\n:param is_inverted: The inversion state.",
-                  "componentId": "WhvJZU6~HvvJd4D+/Ndy",
+                  "componentId": "m=_)|JErf~?p}G,RBI%O",
                   "componentName": "left_motor",
-                  "componentClassName": "rev.A301"
+                  "componentClassName": "rev.A301",
+                  "library": "rev_robotics@2027.0.0a9-v2"
                 },
                 "fields": {
                   "COMPONENT_NAME": "left_motor",
@@ -49,11 +50,84 @@
                 },
                 "inputs": {
                   "ARG0": {
-                    "block": {
+                    "shadow": {
                       "type": "logic_boolean",
-                      "id": "y6DAW]PuPp3.CGUP,DmA",
+                      "id": "EI{5d2gK3l/o7XND![?z",
                       "fields": {
                         "BOOL": "TRUE"
+                      }
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "variables_set",
+                    "id": "[|%%s1$4S-hb|WRS-opv",
+                    "fields": {
+                      "VAR": {
+                        "id": "|*duh-~Nd`ZRBqrU(qoD"
+                      }
+                    },
+                    "inputs": {
+                      "VALUE": {
+                        "block": {
+                          "type": "mrc_call_python_function",
+                          "id": "orXmCS/wzHK}4IwVT+X^",
+                          "extraState": {
+                            "functionKind": "constructor",
+                            "returnType": "wpilib.DifferentialDrive",
+                            "args": [
+                              {
+                                "name": "left_motor",
+                                "type": "wpilib.MotorController"
+                              },
+                              {
+                                "name": "right_motor",
+                                "type": "wpilib.MotorController"
+                              }
+                            ],
+                            "tooltip": "Construct a DifferentialDrive.\n\nTo pass multiple motors per side, use CAN motor controller followers or\nPWMMotorController::AddFollower(). If a motor needs to be inverted, do so\nbefore passing it in.\n\n:param left_motor:  Left motor.\n:param right_motor: Right motor.",
+                            "importModule": "wpilib",
+                            "moduleOrClassName": "wpilib.DifferentialDrive"
+                          },
+                          "fields": {
+                            "MODULE_OR_CLASS": "DifferentialDrive"
+                          },
+                          "inputs": {
+                            "ARG0": {
+                              "block": {
+                                "type": "mrc_component_reference",
+                                "id": "HUZfkbY|LZ0~^2!O;EeB",
+                                "extraState": {
+                                  "componentId": "m=_)|JErf~?p}G,RBI%O",
+                                  "mechanismId": "",
+                                  "componentName": "left_motor",
+                                  "componentClassName": "rev.A301"
+                                },
+                                "fields": {
+                                  "COMPONENT_NAME": "left_motor",
+                                  "COMPONENT_CLASS_NAME": "A301"
+                                }
+                              }
+                            },
+                            "ARG1": {
+                              "block": {
+                                "type": "mrc_component_reference",
+                                "id": "./h.jW/80Jx^kk.~/reV",
+                                "extraState": {
+                                  "componentId": "fgz9W3*4TQr8Pz;G6*0#",
+                                  "mechanismId": "",
+                                  "componentName": "right_motor",
+                                  "componentClassName": "rev.A301"
+                                },
+                                "fields": {
+                                  "COMPONENT_NAME": "right_motor",
+                                  "COMPONENT_CLASS_NAME": "A301"
+                                }
+                              }
+                            }
+                          }
+                        }
                       }
                     }
                   }
@@ -73,12 +147,12 @@
             "hideMechanisms": true
           },
           "inputs": {
-            "COMPONENTS": {
+            "PRIVATE_COMPONENTS": {
               "block": {
                 "type": "mrc_component",
-                "id": "WhvJZU6~HvvJd4D+/Ndy",
+                "id": "m=_)|JErf~?p}G,RBI%O",
                 "extraState": {
-                  "componentId": "WhvJZU6~HvvJd4D+/Ndy",
+                  "componentId": "m=_)|JErf~?p}G,RBI%O",
                   "params": [
                     {
                       "name": "can_port",
@@ -88,7 +162,8 @@
                   ],
                   "importModule": "rev",
                   "className": "rev.A301",
-                  "tooltip": "Create a new object to control a FIRST A301 motor\n\nNOTE: If canPort indicates a Motioncore bus, the device ID will be\nauto-detected, otherwise, the defaultDeviceId is used.\n\n:param can_port: The CAN port this device is connected to."
+                  "tooltip": "Create a new object to control a FIRST A301 motor\n\nNOTE: If canPort indicates a Motioncore bus, the device ID will be\nauto-detected, otherwise, the defaultDeviceId is used.\n\n:param can_port: The CAN port this device is connected to.",
+                  "library": "rev_robotics@2027.0.0a9-v2"
                 },
                 "fields": {
                   "NAME": "left_motor",
@@ -97,9 +172,9 @@
                 "next": {
                   "block": {
                     "type": "mrc_component",
-                    "id": "SYhz+hU`y},it/FInyrJ",
+                    "id": "fgz9W3*4TQr8Pz;G6*0#",
                     "extraState": {
-                      "componentId": "SYhz+hU`y},it/FInyrJ",
+                      "componentId": "fgz9W3*4TQr8Pz;G6*0#",
                       "params": [
                         {
                           "name": "can_port",
@@ -109,7 +184,8 @@
                       ],
                       "importModule": "rev",
                       "className": "rev.A301",
-                      "tooltip": "Create a new object to control a FIRST A301 motor\n\nNOTE: If canPort indicates a Motioncore bus, the device ID will be\nauto-detected, otherwise, the defaultDeviceId is used.\n\n:param can_port: The CAN port this device is connected to."
+                      "tooltip": "Create a new object to control a FIRST A301 motor\n\nNOTE: If canPort indicates a Motioncore bus, the device ID will be\nauto-detected, otherwise, the defaultDeviceId is used.\n\n:param can_port: The CAN port this device is connected to.",
+                      "library": "rev_robotics@2027.0.0a9-v2"
                     },
                     "fields": {
                       "NAME": "right_motor",
@@ -125,7 +201,7 @@
           "type": "mrc_class_method_def",
           "id": "CbKnw}bDV|Ky-fwW^qa]",
           "x": 10,
-          "y": 250,
+          "y": 410,
           "extraState": {
             "methodId": "CbKnw}bDV|Ky-fwW^qa]",
             "canChangeSignature": true,
@@ -152,135 +228,72 @@
             "STACK": {
               "block": {
                 "type": "mrc_call_python_function",
-                "id": "pxT*Cs6*G~]yiM/8_t}#",
+                "id": "939?0Z~:!;`NdFpfb6gg",
                 "extraState": {
-                  "functionKind": "instance_component",
+                  "functionKind": "instance_variable",
                   "returnType": "None",
                   "args": [
                     {
-                      "name": "throttle",
+                      "name": "x_velocity",
                       "type": "float"
+                    },
+                    {
+                      "name": "z_rotation",
+                      "type": "float"
+                    },
+                    {
+                      "name": "square_inputs",
+                      "type": "bool"
                     }
                   ],
-                  "tooltip": "Sets the throttle of the motor controller.\n\n:param throttle: The throttle where -1.0 indicates full reverse and 1.0\n                 indicates full forward.",
-                  "componentId": "WhvJZU6~HvvJd4D+/Ndy",
-                  "componentName": "left_motor",
-                  "componentClassName": "rev.A301"
+                  "tooltip": "Arcade drive method for differential drive platform.\n\nNote: Some drivers may prefer inverted rotation controls. This can be done\nby negating the value passed for rotation.\n\n:param x_velocity:    The velocity at which the robot should drive along the X\n                      axis [-1.0..1.0]. Forward is positive.\n:param z_rotation:    The rotation rate of the robot around the Z axis\n                      [-1.0..1.0]. Counterclockwise is positive.\n:param square_inputs: If set, decreases the input sensitivity at low\n                      velocities.\n                      @Common This is one of the commonly used methods for this class",
+                  "moduleOrClassName": "wpilib.DifferentialDrive"
                 },
                 "fields": {
-                  "COMPONENT_NAME": "left_motor",
-                  "FUNC": "set_throttle"
+                  "VAR": {
+                    "id": "|*duh-~Nd`ZRBqrU(qoD"
+                  },
+                  "FUNC": "arcade_drive"
                 },
                 "inputs": {
                   "ARG0": {
-                    "block": {
-                      "type": "math_arithmetic",
-                      "id": "c-jGE-$~yppyeN%6kB}n",
+                    "shadow": {
+                      "type": "math_number",
+                      "id": "__mt!!I4=ukB`gs@IcaR",
                       "fields": {
-                        "OP": "ADD"
-                      },
-                      "inputs": {
-                        "A": {
-                          "shadow": {
-                            "type": "math_number",
-                            "id": "YMz8FZ5{N)M81N%t?IJV",
-                            "fields": {
-                              "NUM": 1
-                            }
-                          },
-                          "block": {
-                            "type": "mrc_get_parameter",
-                            "id": "gA%3Mv@IH!DKG5~1Kx2X",
-                            "fields": {
-                              "PARAMETER_NAME": "forward"
-                            }
-                          }
-                        },
-                        "B": {
-                          "shadow": {
-                            "type": "math_number",
-                            "id": "X`+|9PgvnAfl6h9b$j}1",
-                            "fields": {
-                              "NUM": 1
-                            }
-                          },
-                          "block": {
-                            "type": "mrc_get_parameter",
-                            "id": "|9#sdhG@w4wz{dGjeEpO",
-                            "fields": {
-                              "PARAMETER_NAME": "left"
-                            }
-                          }
-                        }
+                        "NUM": 0
+                      }
+                    },
+                    "block": {
+                      "type": "mrc_get_parameter",
+                      "id": "gp=jVTySu9c.)z_(/3+F",
+                      "fields": {
+                        "PARAMETER_NAME": "forward"
                       }
                     }
-                  }
-                },
-                "next": {
-                  "block": {
-                    "type": "mrc_call_python_function",
-                    "id": "tl*p$JB`o_H+llm[.Jwg",
-                    "extraState": {
-                      "functionKind": "instance_component",
-                      "returnType": "None",
-                      "args": [
-                        {
-                          "name": "throttle",
-                          "type": "float"
-                        }
-                      ],
-                      "tooltip": "Sets the throttle of the motor controller.\n\n:param throttle: The throttle where -1.0 indicates full reverse and 1.0\n                 indicates full forward.",
-                      "componentId": "SYhz+hU`y},it/FInyrJ",
-                      "componentName": "right_motor",
-                      "componentClassName": "rev.A301"
+                  },
+                  "ARG1": {
+                    "shadow": {
+                      "type": "math_number",
+                      "id": "2.,xeF%%I,_e(CgFyS=I",
+                      "fields": {
+                        "NUM": 0
+                      }
                     },
-                    "fields": {
-                      "COMPONENT_NAME": "right_motor",
-                      "FUNC": "set_throttle"
-                    },
-                    "inputs": {
-                      "ARG0": {
-                        "block": {
-                          "type": "math_arithmetic",
-                          "id": "1GR(q,L,0D@U!mxLXW},",
-                          "fields": {
-                            "OP": "MINUS"
-                          },
-                          "inputs": {
-                            "A": {
-                              "shadow": {
-                                "type": "math_number",
-                                "id": "YMz8FZ5{N)M81N%t?IJV",
-                                "fields": {
-                                  "NUM": 1
-                                }
-                              },
-                              "block": {
-                                "type": "mrc_get_parameter",
-                                "id": "}e15v%bI]~B78i7=Td9{",
-                                "fields": {
-                                  "PARAMETER_NAME": "forward"
-                                }
-                              }
-                            },
-                            "B": {
-                              "shadow": {
-                                "type": "math_number",
-                                "id": "X`+|9PgvnAfl6h9b$j}1",
-                                "fields": {
-                                  "NUM": 1
-                                }
-                              },
-                              "block": {
-                                "type": "mrc_get_parameter",
-                                "id": "$oP6WhB,Kf*o$vxmB8%V",
-                                "fields": {
-                                  "PARAMETER_NAME": "left"
-                                }
-                              }
-                            }
-                          }
-                        }
+                    "block": {
+                      "type": "mrc_get_parameter",
+                      "id": "Uqn/OID`NnKC{%7jPKI=",
+                      "fields": {
+                        "PARAMETER_NAME": "left"
+                      }
+                    }
+                  },
+                  "ARG2": {
+                    "shadow": {
+                      "type": "logic_boolean",
+                      "id": "uh1i{Af,i4y?(jY/jE`*",
+                      "fields": {
+                        "BOOL": "TRUE"
                       }
                     }
                   }
@@ -293,7 +306,7 @@
           "type": "mrc_class_method_def",
           "id": "XnGBCaYKK:XY6r;A)t|~",
           "x": 10,
-          "y": 430,
+          "y": 610,
           "extraState": {
             "methodId": "XnGBCaYKK:XY6r;A)t|~",
             "canChangeSignature": true,
@@ -309,65 +322,289 @@
             "STACK": {
               "block": {
                 "type": "mrc_call_python_function",
-                "id": "kzdUUHCX:Ts78;q@!hu(",
+                "id": "{G{Ini3:)=7pZOFDh?E,",
                 "extraState": {
-                  "functionKind": "instance_component",
+                  "functionKind": "instance_variable",
                   "returnType": "None",
                   "args": [
                     {
-                      "name": "throttle",
+                      "name": "x_velocity",
                       "type": "float"
+                    },
+                    {
+                      "name": "z_rotation",
+                      "type": "float"
+                    },
+                    {
+                      "name": "square_inputs",
+                      "type": "bool"
                     }
                   ],
-                  "tooltip": "Sets the throttle of the motor controller.\n\n:param throttle: The throttle where -1.0 indicates full reverse and 1.0\n                 indicates full forward.",
-                  "componentId": "WhvJZU6~HvvJd4D+/Ndy",
-                  "componentName": "left_motor",
-                  "componentClassName": "rev.A301"
+                  "tooltip": "Arcade drive method for differential drive platform.\n\nNote: Some drivers may prefer inverted rotation controls. This can be done\nby negating the value passed for rotation.\n\n:param x_velocity:    The velocity at which the robot should drive along the X\n                      axis [-1.0..1.0]. Forward is positive.\n:param z_rotation:    The rotation rate of the robot around the Z axis\n                      [-1.0..1.0]. Counterclockwise is positive.\n:param square_inputs: If set, decreases the input sensitivity at low\n                      velocities.\n                      @Common This is one of the commonly used methods for this class",
+                  "moduleOrClassName": "wpilib.DifferentialDrive"
                 },
                 "fields": {
-                  "COMPONENT_NAME": "left_motor",
-                  "FUNC": "set_throttle"
+                  "VAR": {
+                    "id": "|*duh-~Nd`ZRBqrU(qoD"
+                  },
+                  "FUNC": "arcade_drive"
                 },
                 "inputs": {
                   "ARG0": {
-                    "block": {
+                    "shadow": {
                       "type": "math_number",
-                      "id": "Zw0]5w2nO[~RtLc_8CoM",
+                      "id": "2*;jZwvu`[8l!|ux@#o:",
                       "fields": {
                         "NUM": 0
+                      }
+                    }
+                  },
+                  "ARG1": {
+                    "shadow": {
+                      "type": "math_number",
+                      "id": "XWz2hKCTL0$k:O.D}}Z%",
+                      "fields": {
+                        "NUM": 0
+                      }
+                    }
+                  },
+                  "ARG2": {
+                    "shadow": {
+                      "type": "logic_boolean",
+                      "id": "ME;FDm{Q2;.dFDw5$N89",
+                      "fields": {
+                        "BOOL": "TRUE"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "mrc_class_method_def",
+          "id": "d]b=#a{(5$Uje^Kxyjjy",
+          "x": 10,
+          "y": 810,
+          "extraState": {
+            "methodId": "d]b=#a{(5$Uje^Kxyjjy",
+            "canChangeSignature": true,
+            "canBeCalledWithinClass": true,
+            "canBeCalledOutsideClass": true,
+            "returnType": "None",
+            "params": [
+              {
+                "name": "test_speed",
+                "type": ""
+              },
+              {
+                "name": "left",
+                "type": ""
+              },
+              {
+                "name": "right",
+                "type": ""
+              }
+            ]
+          },
+          "fields": {
+            "NAME": "test",
+            "PARAM_test_speed": "test_speed",
+            "PARAM_left": "left",
+            "PARAM_right": "right"
+          },
+          "inputs": {
+            "STACK": {
+              "block": {
+                "type": "controls_if",
+                "id": "5kzjQD7$CEkOuv,*!fBe",
+                "extraState": {
+                  "hasElse": true
+                },
+                "inputs": {
+                  "IF0": {
+                    "block": {
+                      "type": "mrc_get_parameter",
+                      "id": "POR^@5U{.w6QIrFC1|TJ",
+                      "fields": {
+                        "PARAMETER_NAME": "left"
+                      }
+                    }
+                  },
+                  "DO0": {
+                    "block": {
+                      "type": "mrc_call_python_function",
+                      "id": "X1pc(m*HmY?-TxD3VIN|",
+                      "extraState": {
+                        "functionKind": "instance_component",
+                        "returnType": "None",
+                        "args": [
+                          {
+                            "name": "throttle",
+                            "type": "float"
+                          }
+                        ],
+                        "tooltip": "Sets the throttle of the motor controller.\n\n:param throttle: The throttle where -1.0 indicates full reverse and 1.0\n                 indicates full forward.",
+                        "componentId": "m=_)|JErf~?p}G,RBI%O",
+                        "componentName": "left_motor",
+                        "componentClassName": "rev.A301",
+                        "library": "rev_robotics@2027.0.0a9-v2"
+                      },
+                      "fields": {
+                        "COMPONENT_NAME": "left_motor",
+                        "FUNC": "set_throttle"
+                      },
+                      "inputs": {
+                        "ARG0": {
+                          "shadow": {
+                            "type": "math_number",
+                            "id": "(B]U}~,|=wZA:Oq)OAs2",
+                            "fields": {
+                              "NUM": 0
+                            }
+                          },
+                          "block": {
+                            "type": "mrc_get_parameter",
+                            "id": "Ch5:tXu=yn~PBE;7@,*`",
+                            "fields": {
+                              "PARAMETER_NAME": "test_speed"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ELSE": {
+                    "block": {
+                      "type": "mrc_call_python_function",
+                      "id": "h1IS2wqp=d+/,zbe}O^T",
+                      "extraState": {
+                        "functionKind": "instance_component",
+                        "returnType": "None",
+                        "args": [
+                          {
+                            "name": "throttle",
+                            "type": "float"
+                          }
+                        ],
+                        "tooltip": "Sets the throttle of the motor controller.\n\n:param throttle: The throttle where -1.0 indicates full reverse and 1.0\n                 indicates full forward.",
+                        "componentId": "m=_)|JErf~?p}G,RBI%O",
+                        "componentName": "left_motor",
+                        "componentClassName": "rev.A301",
+                        "library": "rev_robotics@2027.0.0a9-v2"
+                      },
+                      "fields": {
+                        "COMPONENT_NAME": "left_motor",
+                        "FUNC": "set_throttle"
+                      },
+                      "inputs": {
+                        "ARG0": {
+                          "shadow": {
+                            "type": "math_number",
+                            "id": "(B]U}~,|=wZA:Oq)OAs2",
+                            "fields": {
+                              "NUM": 0
+                            }
+                          }
+                        }
                       }
                     }
                   }
                 },
                 "next": {
                   "block": {
-                    "type": "mrc_call_python_function",
-                    "id": "fAn+]45yA:)prv3!]XBj",
+                    "type": "controls_if",
+                    "id": "55gv/1Oz|;Eeb2AJ[cU+",
                     "extraState": {
-                      "functionKind": "instance_component",
-                      "returnType": "None",
-                      "args": [
-                        {
-                          "name": "throttle",
-                          "type": "float"
-                        }
-                      ],
-                      "tooltip": "Sets the throttle of the motor controller.\n\n:param throttle: The throttle where -1.0 indicates full reverse and 1.0\n                 indicates full forward.",
-                      "componentId": "SYhz+hU`y},it/FInyrJ",
-                      "componentName": "right_motor",
-                      "componentClassName": "rev.A301"
-                    },
-                    "fields": {
-                      "COMPONENT_NAME": "right_motor",
-                      "FUNC": "set_throttle"
+                      "hasElse": true
                     },
                     "inputs": {
-                      "ARG0": {
+                      "IF0": {
                         "block": {
-                          "type": "math_number",
-                          "id": "BG6-;[wT`mUz}ixaRFuF",
+                          "type": "mrc_get_parameter",
+                          "id": "j|gkk-u(2(h9nIfAfU?r",
                           "fields": {
-                            "NUM": 0
+                            "PARAMETER_NAME": "right"
+                          }
+                        }
+                      },
+                      "DO0": {
+                        "block": {
+                          "type": "mrc_call_python_function",
+                          "id": ":Olgr^:N,ACmv~GRo6/j",
+                          "extraState": {
+                            "functionKind": "instance_component",
+                            "returnType": "None",
+                            "args": [
+                              {
+                                "name": "throttle",
+                                "type": "float"
+                              }
+                            ],
+                            "tooltip": "Sets the throttle of the motor controller.\n\n:param throttle: The throttle where -1.0 indicates full reverse and 1.0\n                 indicates full forward.",
+                            "componentId": "fgz9W3*4TQr8Pz;G6*0#",
+                            "componentName": "right_motor",
+                            "componentClassName": "rev.A301",
+                            "library": "rev_robotics@2027.0.0a9-v2"
+                          },
+                          "fields": {
+                            "COMPONENT_NAME": "right_motor",
+                            "FUNC": "set_throttle"
+                          },
+                          "inputs": {
+                            "ARG0": {
+                              "shadow": {
+                                "type": "math_number",
+                                "id": "(B]U}~,|=wZA:Oq)OAs2",
+                                "fields": {
+                                  "NUM": 0
+                                }
+                              },
+                              "block": {
+                                "type": "mrc_get_parameter",
+                                "id": "llR{iUOs:E$!Y(:bP-UK",
+                                "fields": {
+                                  "PARAMETER_NAME": "test_speed"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "ELSE": {
+                        "block": {
+                          "type": "mrc_call_python_function",
+                          "id": "C`|={5(:#I3zVS1(IDew",
+                          "extraState": {
+                            "functionKind": "instance_component",
+                            "returnType": "None",
+                            "args": [
+                              {
+                                "name": "throttle",
+                                "type": "float"
+                              }
+                            ],
+                            "tooltip": "Sets the throttle of the motor controller.\n\n:param throttle: The throttle where -1.0 indicates full reverse and 1.0\n                 indicates full forward.",
+                            "componentId": "fgz9W3*4TQr8Pz;G6*0#",
+                            "componentName": "right_motor",
+                            "componentClassName": "rev.A301",
+                            "library": "rev_robotics@2027.0.0a9-v2"
+                          },
+                          "fields": {
+                            "COMPONENT_NAME": "right_motor",
+                            "FUNC": "set_throttle"
+                          },
+                          "inputs": {
+                            "ARG0": {
+                              "shadow": {
+                                "type": "math_number",
+                                "id": "6Fg!iwyy6/(mKY3R0uUO",
+                                "fields": {
+                                  "NUM": 0
+                                }
+                              }
+                            }
                           }
                         }
                       }
@@ -379,12 +616,20 @@
           }
         }
       ]
-    }
+    },
+    "variables": [
+      {
+        "name": "my_differential_drive",
+        "id": "|*duh-~Nd`ZRBqrU(qoD",
+        "type": "wpilib.DifferentialDrive"
+      }
+    ]
   },
   "mechanisms": [],
-  "components": [
+  "components": [],
+  "privateComponents": [
     {
-      "componentId": "WhvJZU6~HvvJd4D+/Ndy",
+      "componentId": "m=_)|JErf~?p}G,RBI%O",
       "name": "left_motor",
       "className": "rev.A301",
       "args": [
@@ -396,7 +641,7 @@
       ]
     },
     {
-      "componentId": "SYhz+hU`y},it/FInyrJ",
+      "componentId": "fgz9W3*4TQr8Pz;G6*0#",
       "name": "right_motor",
       "className": "rev.A301",
       "args": [
@@ -408,8 +653,6 @@
       ]
     }
   ],
-  "privateComponents": [],
-  "events": [],
   "methods": [
     {
       "methodId": "CbKnw}bDV|Ky-fwW^qa]",
@@ -439,6 +682,30 @@
       "args": [
         {
           "name": "self",
+          "type": ""
+        }
+      ]
+    },
+    {
+      "methodId": "d]b=#a{(5$Uje^Kxyjjy",
+      "visibleName": "test",
+      "pythonName": "test",
+      "returnType": "None",
+      "args": [
+        {
+          "name": "self",
+          "type": ""
+        },
+        {
+          "name": "test_speed",
+          "type": ""
+        },
+        {
+          "name": "left",
+          "type": ""
+        },
+        {
+          "name": "right",
           "type": ""
         }
       ]
