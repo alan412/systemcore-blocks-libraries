@@ -1,0 +1,148 @@
+{
+  "moduleType": "robot",
+  "moduleId": "hEXHQ^=#y;S!]%3|P{E]",
+  "blocks": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "mrc_mechanism_component_holder",
+          "id": "L,5.Yo9)1acwf(.PQ}rq",
+          "x": 10,
+          "y": 10,
+          "deletable": false,
+          "editable": false,
+          "extraState": {
+            "hidePrivateComponents": true
+          },
+          "inputs": {
+            "MECHANISMS": {
+              "block": {
+                "type": "mrc_mechanism",
+                "id": "WtZyrOmFRU]/(dV_t^$o",
+                "extraState": {
+                  "mechanismModuleId": "@wRPRE;lME64/:YT1ohe",
+                  "mechanismId": "WtZyrOmFRU]/(dV_t^$o",
+                  "parameters": [
+                    {
+                      "name": "spark_max",
+                      "type": "SYSTEMCORE_BUILTIN_CAN_PORT__CAN_DEVICE_ID",
+                      "defaultValue": "0__1",
+                      "componentId": "B;;fg$b$v`?Q5|=X]8ZX",
+                      "componentName": "left_motor",
+                      "componentArgsIndex": 0
+                    },
+                    {
+                      "name": "type",
+                      "type": "rev.SparkLowLevel.MotorType",
+                      "defaultValue": "BRUSHLESS",
+                      "componentId": "B;;fg$b$v`?Q5|=X]8ZX",
+                      "componentName": "left_motor",
+                      "componentArgsIndex": 1
+                    },
+                    {
+                      "name": "spark_max",
+                      "type": "SYSTEMCORE_BUILTIN_CAN_PORT__CAN_DEVICE_ID",
+                      "defaultValue": "0__1",
+                      "componentId": "`ms7/lM]uZR/vQ;g376o",
+                      "componentName": "right_motor",
+                      "componentArgsIndex": 0
+                    },
+                    {
+                      "name": "type",
+                      "type": "rev.SparkLowLevel.MotorType",
+                      "defaultValue": "BRUSHLESS",
+                      "componentId": "`ms7/lM]uZR/vQ;g376o",
+                      "componentName": "right_motor",
+                      "componentArgsIndex": 1
+                    }
+                  ],
+                  "importModule": "drive_train_spark_max"
+                },
+                "fields": {
+                  "NAME": "drivetrain",
+                  "TYPE": "DriveTrainSparkMax"
+                },
+                "inputs": {
+                  "ARG0": {
+                    "shadow": {
+                      "type": "mrc_port",
+                      "id": "?rR^FQGh`}s-e%a*LZ(,",
+                      "extraState": {
+                        "portTypes": [
+                          "SYSTEMCORE_BUILTIN_CAN_PORT",
+                          "CAN_DEVICE_ID"
+                        ]
+                      },
+                      "fields": {
+                        "PORT_NUM_0": "0",
+                        "PORT_NUM_1": "1"
+                      }
+                    }
+                  },
+                  "ARG1": {
+                    "shadow": {
+                      "type": "mrc_get_python_enum_value",
+                      "id": "Dj^!7_YiU1se|CJalhmK",
+                      "extraState": {
+                        "enumType": "rev.SparkLowLevel.MotorType",
+                        "importModule": "rev",
+                        "library": "rev_robotics@2027.0.0a9-v2"
+                      },
+                      "fields": {
+                        "ENUM_TYPE": "MotorType",
+                        "ENUM_VALUE": "BRUSHLESS"
+                      }
+                    }
+                  },
+                  "ARG2": {
+                    "shadow": {
+                      "type": "mrc_port",
+                      "id": "yV/2Ya^sj8l4bR*qcaqv",
+                      "extraState": {
+                        "portTypes": [
+                          "SYSTEMCORE_BUILTIN_CAN_PORT",
+                          "CAN_DEVICE_ID"
+                        ]
+                      },
+                      "fields": {
+                        "PORT_NUM_0": "0",
+                        "PORT_NUM_1": "1"
+                      }
+                    }
+                  },
+                  "ARG3": {
+                    "shadow": {
+                      "type": "mrc_get_python_enum_value",
+                      "id": "2(ymUk21,6YQ9VZ*yCZ(",
+                      "extraState": {
+                        "enumType": "rev.SparkLowLevel.MotorType",
+                        "importModule": "rev",
+                        "library": "rev_robotics@2027.0.0a9-v2"
+                      },
+                      "fields": {
+                        "ENUM_TYPE": "MotorType",
+                        "ENUM_VALUE": "BRUSHLESS"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "mechanisms": [
+    {
+      "moduleId": "@wRPRE;lME64/:YT1ohe",
+      "mechanismId": "WtZyrOmFRU]/(dV_t^$o",
+      "name": "drivetrain",
+      "className": "drive_train_spark_max.DriveTrainSparkMax"
+    }
+  ],
+  "components": [],
+  "privateComponents": [],
+  "methods": []
+}
