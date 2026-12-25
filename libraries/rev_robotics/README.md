@@ -13,11 +13,14 @@ The REV Robotics hardware support that used to be built in to Blocks, as a third
   and the settings aren't saved on the Spark Max, so the settings always come from the robot code.
   Its methods are named like the A301's, and its encoder methods return numbers rather than
   `Signal_double`. `copy_settings_from` gives a Spark Max all of the settings that another one has
-  been given, so that a group of motors can be set up by setting up one of them.
-- `components/a301.json`, `components/color_sensor_v3.json`, and `components/spark_max.json` add
-  the `A301`, `ColorSensorV3`, and `SparkMax` (`rev_blocks.SparkMax`) components to **Components >
-  + Component > REV Robotics**. A Spark Max can't be on a MotionCore CAN bus, so its port only
-  offers the Systemcore's own CAN buses.
+  been given, so that a group of motors can be set up by setting up one of them. Its `SparkLite` is
+  the same for a `rev.SparkLite`, without the methods for the absolute encoder, limit switches, and
+  feedback sensor, which a Spark Lite doesn't have or can't change.
+- `components/a301.json`, `components/color_sensor_v3.json`, `components/spark_lite.json`, and
+  `components/spark_max.json` add the `A301`, `ColorSensorV3`, `SparkLite` (`rev_blocks.SparkLite`),
+  and `SparkMax` (`rev_blocks.SparkMax`) components to **Components > + Component > REV Robotics**.
+  The ports of the Spark Lite and Spark Max only offer the Systemcore's own CAN buses, not the
+  MotionCore's.
 - `python_data/rev_rev_blocks.json` has the rest of the `rev` and `rev_blocks` modules that the
   library uses: the classes and enums that the components and the toolbox categories refer to,
   like `REVLibError`, and the classes that have toolbox categories.
@@ -35,8 +38,8 @@ The REV Robotics hardware support that used to be built in to Blocks, as a third
   A301 motors.
 
 `components/` and `python_data/` are generated. Don't edit them; regenerate them with
-`generate_python_data.py`, which has the component definitions for `A301`, `ColorSensorV3`, and
-`SparkMax`. It uses the generator from the Blocks repo, which is installed from
+`generate_python_data.py`, which has the component definitions for `A301`, `ColorSensorV3`,
+`SparkLite`, and `SparkMax`. It uses the generator from the Blocks repo, which is installed from
 `tools/generator_requirements.txt`. It imports `rev_blocks` from `python/`, so that doesn't need to be
 installed:
 

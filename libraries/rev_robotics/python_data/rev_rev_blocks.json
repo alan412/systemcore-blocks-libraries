@@ -2518,6 +2518,12 @@
         {
             "enums": [],
             "functions": [],
+            "moduleName": "rev_blocks.spark_lite",
+            "moduleVariables": []
+        },
+        {
+            "enums": [],
+            "functions": [],
             "moduleName": "rev_blocks.spark_max",
             "moduleVariables": []
         }
@@ -2527,7 +2533,8 @@
             "rev_blocks.SparkMax"
         ],
         "rev.SparkLowLevel": [
-            "rev.SparkExtended"
+            "rev.SparkExtended",
+            "rev_blocks.SparkLite"
         ],
         "wpilib.MotorController": [
             "rev.A301",

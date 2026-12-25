@@ -11,7 +11,7 @@ A library is a `.blocks_lib` file, which adds blocks, components, and samples to
 
 | Directory                 | Library      | Toolbox categories                        | Components                    | Samples                               |
 |---------------------------|--------------|-------------------------------------------|-------------------------------|---------------------------------------|
-| `libraries/rev_robotics/` | REV Robotics | A301, CIEColor, ColorMatch, ColorSensorV3 | A301, ColorSensorV3, SparkMax | DifferentialDrive301, MecanumRobot301 |
+| `libraries/rev_robotics/` | REV Robotics | A301, CIEColor, ColorMatch, ColorSensorV3 | A301, ColorSensorV3, SparkLite, SparkMax | DifferentialDrive301, MecanumRobot301 |
 
 REV Robotics is the REV hardware support that used to be built in to Blocks. See
 [its README](libraries/rev_robotics/README.md) for how it is generated from `robotpy-rev`.

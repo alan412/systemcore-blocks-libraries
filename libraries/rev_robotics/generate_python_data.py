@@ -71,6 +71,35 @@ COMPONENTS = {
       'is_connected',
     ],
   ),
+  # rev_blocks.SparkLite is a rev.SparkLite that can be set up one setting at a time, since
+  # rev.SparkLiteConfig is hard to use with blocks.
+  'rev_blocks.SparkLite': component.Component('rev_blocks.SparkLite',
+    expected_constructor_arg_names=[
+      'can_port', 'device_id', 'type',
+    ],
+    component_args=[
+      # Like the Spark Max, its port only offers the Systemcore's own CAN buses. This assumes that
+      # a Spark Lite can't be on a MotionCore CAN bus either. The device id defaults to 1, which is what most teams number their first
+      # Spark Lite.
+      json_util.createArgData(
+          'spark_lite', 'SYSTEMCORE_BUILTIN_CAN_PORT__CAN_DEVICE_ID', '0__1'),
+      json_util.createArgData('type', '', 'BRUSHLESS'),
+    ],
+     # TODO: decide which methods are common.
+    common_method_names=[
+      'copy_settings_from',
+      'get_encoder_velocity',
+      'get_relative_encoder_position',
+      'get_throttle',
+      'set_current_limit',
+      'set_idle_mode',
+      'set_inverted',
+      'set_relative_encoder_position',
+      'set_relative_position_setpoint',
+      'set_throttle',
+      'set_velocity_setpoint',
+    ],
+  ),
   # rev_blocks.SparkMax is a rev.SparkMax that can be set up one setting at a time, since
   # rev.SparkMaxConfig is hard to use with blocks.
   'rev_blocks.SparkMax': component.Component('rev_blocks.SparkMax',

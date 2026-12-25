@@ -6,6 +6,6 @@
   "version": "2027.0.0b1-v1",
   "author": "REV Robotics",
   "summary": "Components for REV Robotics hardware, from robotpy-rev.",
-  "details": "Adds A301 motor and Color Sensor V3 components, and toolbox categories for the A301, the Color Sensor V3, and the classes for colors.\n\nThe components and python data are generated from robotpy-rev by generate_python_data.py.",
+  "details": "Adds A301 motor, Color Sensor V3, Spark Lite, and Spark Max components, and toolbox categories for the A301, the Color Sensor V3, and the classes for colors.\n\nThe components and python data are generated from robotpy-rev by generate_python_data.py.",
   "blocksVersion": ">=2027.1.0-beta.1"
 }

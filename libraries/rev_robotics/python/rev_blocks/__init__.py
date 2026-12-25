@@ -2,6 +2,7 @@
 
 """REV Robotics devices made easier to use from blocks."""
 
+from .spark_lite import SparkLite
 from .spark_max import SparkMax
 
-__all__ = ['SparkMax']
+__all__ = ['SparkLite', 'SparkMax']
