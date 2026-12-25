@@ -159,6 +159,7 @@
     "rev.SparkSoftLimit",
     "rev.SplineEncoder",
     "rev.StatusLogger",
-    "rev.VoltageSensorNoise"
+    "rev.VoltageSensorNoise",
+    "rev_blocks.spark_methods.SparkMethods"
   ]
 }

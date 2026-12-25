@@ -15,7 +15,8 @@ The REV Robotics hardware support that used to be built in to Blocks, as a third
   `Signal_double`. `copy_settings_from` gives a Spark Max all of the settings that another one has
   been given, so that a group of motors can be set up by setting up one of them. Its `SparkLite` is
   the same for a `rev.SparkLite`, without the methods for the absolute encoder, limit switches, and
-  feedback sensor, which a Spark Lite doesn't have or can't change.
+  feedback sensor, which a Spark Lite doesn't have or can't change. The methods that they share are
+  in their base class, `SparkMethods`, in `spark_methods.py`.
 - `components/a301.json`, `components/color_sensor_v3.json`, `components/spark_lite.json`, and
   `components/spark_max.json` add the `A301`, `ColorSensorV3`, `SparkLite` (`rev_blocks.SparkLite`),
   and `SparkMax` (`rev_blocks.SparkMax`) components to **Components > + Component > REV Robotics**.

@@ -152,7 +152,7 @@
             "functionName": "copy_settings_from",
             "isCommon": true,
             "returnType": "None",
-            "tooltip": "Gives this Spark Max all of the settings that another Spark Max has been given, like its\n    idle mode, current limit, and PID gains, so that a group of motors can be set up by setting\n    up one of them. Settings that the other Spark Max hasn't been given stay the way they are on\n    this one. Which Spark Max it follows isn't copied, and neither is set_inverted, since motors\n    in a group often turn opposite ways.\n\n    :param other: The Spark Max to copy the settings of.\n    "
+            "tooltip": "Gives this motor controller all of the settings that another one of the same kind has been\n    given, like its idle mode, current limit, and PID gains, so that a group of motors can be set\n    up by setting up one of them. Settings that the other one hasn't been given stay the way they\n    are on this one. Which motor controller it follows isn't copied, and neither is set_inverted, since motors\n    in a group often turn opposite ways.\n\n    :param other: The motor controller to copy the settings of.\n    "
         },
         {
             "args": [
@@ -188,7 +188,7 @@
             "declaringClassName": "rev_blocks.SparkMax",
             "functionName": "follow",
             "returnType": "None",
-            "tooltip": "Makes this Spark Max do whatever another Spark Max does, for motors that drive the same\n    mechanism.\n\n    :param leader: The Spark Max to follow.\n    :param invert: Whether to turn the opposite way from the leader.\n    "
+            "tooltip": "Makes this motor controller do whatever another one of the same kind does, for motors that\n    drive the same mechanism.\n\n    :param leader: The motor controller to follow.\n    :param invert: Whether to turn the opposite way from the leader.\n    "
         },
         {
             "args": [
@@ -266,7 +266,7 @@
             "declaringClassName": "rev_blocks.SparkMax",
             "functionName": "get_applied_output",
             "returnType": "float",
-            "tooltip": "Returns how hard the Spark Max is driving the motor, from -1 to 1."
+            "tooltip": "Returns how hard the motor controller is driving the motor, from -1 to 1."
         },
         {
             "args": [
@@ -279,7 +279,7 @@
             "declaringClassName": "rev_blocks.SparkMax",
             "functionName": "get_bus_voltage",
             "returnType": "float",
-            "tooltip": "Returns the voltage that the Spark Max is getting from the battery, in volts."
+            "tooltip": "Returns the voltage that the motor controller is getting from the battery, in volts."
         },
         {
             "args": [
@@ -646,7 +646,7 @@
             "declaringClassName": "rev_blocks.SparkMax",
             "functionName": "has_active_fault",
             "returnType": "bool",
-            "tooltip": "Returns whether the Spark Max has a fault right now, like the motor overheating."
+            "tooltip": "Returns whether the motor controller has a fault right now, like the motor overheating."
         },
         {
             "args": [
@@ -885,7 +885,7 @@
             "functionName": "set_current_limit",
             "isCommon": true,
             "returnType": "None",
-            "tooltip": "Limits the current that the motor can draw, which protects the motor and keeps it from\n    browning out the robot. This is REVLib's smart_current_limit (smartCurrentLimit in Java and\n    C++), which only works with brushless motors. The default is 80 amps, which is too much for a NEO 550: 40 amps is common for a NEO\n    and 20 amps for a NEO 550.\n\n    :param amps: The most current the motor can draw, in amps.\n    "
+            "tooltip": "Limits the current that the motor can draw, which protects the motor and keeps it from\n    browning out the robot. This is REVLib's smart_current_limit (smartCurrentLimit in Java and\n    C++), which only works with brushless motors. 40 amps is common for a NEO and\n    20 amps for a NEO 550.\n\n    :param amps: The most current the motor can draw, in amps.\n    "
         },
         {
             "args": [
@@ -908,7 +908,7 @@
             "declaringClassName": "rev_blocks.SparkMax",
             "functionName": "set_encoder_velocity_filter",
             "returnType": "None",
-            "tooltip": "Sets how the Spark Max calculates the velocity of the encoder, which get_encoder_velocity\n    and set_velocity_setpoint use. The velocity is the change in position over the measurement period,\n    averaged over the last average_depth measurements. Smaller values make the velocity react\n    faster but be noisier. These are REVLib's encoder.quadrature_average_depth and\n    quadrature_measurement_period (encoder.quadratureAverageDepth and quadratureMeasurementPeriod\n    in Java and C++).\n\n    :param average_depth:         How many measurements to average, from 1 to 64. The default\n                                  is 8.\n    :param measurement_period_ms: The time to measure the change in position over, in\n                                  milliseconds, from 1 to 100. The default is 10.\n    "
+            "tooltip": "Sets how the motor controller calculates the velocity of the encoder, which get_encoder_velocity\n    and set_velocity_setpoint use. The velocity is the change in position over the measurement period,\n    averaged over the last average_depth measurements. Smaller values make the velocity react\n    faster but be noisier. These are REVLib's encoder.quadrature_average_depth and\n    quadrature_measurement_period (encoder.quadratureAverageDepth and quadratureMeasurementPeriod\n    in Java and C++).\n\n    :param average_depth:         How many measurements to average, from 1 to 64. The default\n                                  is 8.\n    :param measurement_period_ms: The time to measure the change in position over, in\n                                  milliseconds, from 1 to 100. The default is 10.\n    "
         },
         {
             "args": [
@@ -1020,7 +1020,7 @@
             "functionName": "set_inverted",
             "isCommon": true,
             "returnType": "None",
-            "tooltip": "Makes the motor turn the opposite way, so that a positive throttle or setpoint turns it\n    backward. This is REVLib's inverted config setting (inverted in Java and C++). It has no\n    effect on a Spark Max that follows another one: to invert a follower, use follow.\n\n    :param is_inverted: True to turn the motor the opposite way.\n    "
+            "tooltip": "Makes the motor turn the opposite way, so that a positive throttle or setpoint turns it\n    backward. This is REVLib's inverted config setting (inverted in Java and C++). It has no\n    effect on a motor controller that follows another one: to invert a follower, use follow.\n\n    :param is_inverted: True to turn the motor the opposite way.\n    "
         },
         {
             "args": [
@@ -1183,7 +1183,7 @@
             "declaringClassName": "rev_blocks.SparkMax",
             "functionName": "set_soft_limits",
             "returnType": "None",
-            "tooltip": "Keeps the motor between two encoder positions, so that an arm or elevator can't be driven\n    past the end of its travel. The Spark Max stops the motor itself, whatever the robot code\n    tells it to do.\n\n    :param reverse_limit: The lowest position, in rotations.\n    :param forward_limit: The highest position, in rotations.\n    "
+            "tooltip": "Keeps the motor between two encoder positions, so that an arm or elevator can't be driven\n    past the end of its travel. The motor controller stops the motor itself, whatever the robot code\n    tells it to do.\n\n    :param reverse_limit: The lowest position, in rotations.\n    :param forward_limit: The highest position, in rotations.\n    "
         },
         {
             "args": [
