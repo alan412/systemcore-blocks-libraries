@@ -133,7 +133,7 @@
             "declaringClassName": "rev.SparkBase",
             "functionName": "configure_async",
             "returnType": "rev.REVLibError",
-            "tooltip": "Set the configuration for the SPARK without waiting for a response.\n\nIf @c resetMode is ResetMode::kResetSafeParameters, this\nmethod will reset safe writable parameters to their default values before\nsetting the given configuration. The following parameters will not be\nreset by this action: CAN ID, Motor Type, Idle Mode, PWM Input Deadband,\nand Duty Cycle Offset.\n\nIf @c persistMode is PersistMode::kPersistParameters, this\nmethod will save all parameters to the SPARK's non-volatile memory after\nsetting the given configuration. This will allow parameters to persist\nacross power cycles.\n\nNOTE: This method will immediately return REVLibError::kOk and the\naction will be done in the background. Any errors that occur will be\nreported to the driver station.\n\n:param config:       The desired SPARK configuration\n:param reset_mode:   Whether to reset safe parameters before setting the\n                     configuration\n:param persist_mode: Whether to persist the parameters after setting the\n                     configuration\n\n:returns: REVLibError::kOk\n          @see Configure()"
+            "tooltip": "Set the configuration for the SPARK without waiting for a response.\n\nIf @c resetMode is ResetMode::kResetSafeParameters, this\nmethod will reset safe writable parameters to their default values before\nsetting the given configuration. The following parameters will not be\nreset by this action: CAN ID, Motor Type, Idle Mode, PWM Input Deadband,\nand Duty Cycle Offset.\n\nIf @c persistMode is PersistMode::kPersistParameters, this\nmethod will save all parameters to the SPARK's non-volatile memory after\nsetting the given configuration. This will allow parameters to persist\nacross power cycles.\n\nNOTE: The configuration is checked before this method returns. If it\nis invalid for this device, nothing is sent and the error is returned.\nOtherwise this method immediately returns REVLibError::kOk and the\naction will be done in the background. Any errors that occur will be\nreported to the driver station.\n\n:param config:       The desired SPARK configuration\n:param reset_mode:   Whether to reset safe parameters before setting the\n                     configuration\n:param persist_mode: Whether to persist the parameters after setting the\n                     configuration\n\n:returns: REVLibError::kOk, or the error if the configuration is invalid\n          for this device (such as REVLibError::kParamUnsupportedByDevice)\n          @see Configure()"
         },
         {
             "args": [
@@ -153,32 +153,6 @@
             "isCommon": true,
             "returnType": "None",
             "tooltip": "Gives this Spark Max all of the settings that another Spark Max has been given, like its\n    idle mode, current limit, and PID gains, so that a group of motors can be set up by setting\n    up one of them. Settings that the other Spark Max hasn't been given stay the way they are on\n    this one. Which Spark Max it follows isn't copied, and neither is set_inverted, since motors\n    in a group often turn opposite ways.\n\n    :param other: The Spark Max to copy the settings of.\n    "
-        },
-        {
-            "args": [
-                {
-                    "defaultValue": "",
-                    "name": "self",
-                    "type": "rev.SparkLowLevel"
-                }
-            ],
-            "declaringClassName": "rev.SparkLowLevel",
-            "functionName": "create_sim_fault_manager",
-            "returnType": "None",
-            "tooltip": "Create the sim gui Fault Manager for this Spark Device"
-        },
-        {
-            "args": [
-                {
-                    "defaultValue": "",
-                    "name": "self",
-                    "type": "rev.SparkBase"
-                }
-            ],
-            "declaringClassName": "rev.SparkBase",
-            "functionName": "disable",
-            "returnType": "None",
-            "tooltip": "Common interface for disabling a motor."
         },
         {
             "args": [
@@ -273,10 +247,10 @@
                 {
                     "defaultValue": "",
                     "name": "self",
-                    "type": "rev.SparkBase"
+                    "type": "rev.SparkExtended"
                 }
             ],
-            "declaringClassName": "rev.SparkBase",
+            "declaringClassName": "rev.SparkExtended",
             "functionName": "get_analog",
             "returnType": "rev.SparkAnalogSensor",
             "tooltip": "Returns an object for interfacing with a connected analog sensor.\nBy default, the mode is set to kAbsolute, thus treating the\nsensor as an absolute sensor."
@@ -449,7 +423,7 @@
             "declaringClassName": "rev.SparkBase",
             "functionName": "get_forward_soft_limit",
             "returnType": "rev.SparkSoftLimit",
-            "tooltip": "Returns an object for interfacing with the forward soft limit switch"
+            "tooltip": "Returns an object for interfacing with the forward soft limit."
         },
         {
             "args": [
@@ -593,7 +567,7 @@
             "declaringClassName": "rev.SparkBase",
             "functionName": "get_reverse_soft_limit",
             "returnType": "rev.SparkSoftLimit",
-            "tooltip": "Returns an object for interfacing with the reverse soft limit switch"
+            "tooltip": "Returns an object for interfacing with the reverse soft limit."
         },
         {
             "args": [
@@ -1324,7 +1298,7 @@
             "declaringClassName": "rev.SparkBase",
             "functionName": "stop_motor",
             "returnType": "None",
-            "tooltip": "Common interface to stop the motor until Set is called again."
+            "tooltip": "Stops the motor by setting its throttle to 0, until a new setpoint is\nsent."
         }
     ],
     "instanceVariables": [

@@ -51,7 +51,7 @@
                 "RPM_UNKNOWN"
             ],
             "moduleName": "rev",
-            "tooltip": "Members:\n\n  RPM_UNKNOWN\n\n  RPM_215\n\n  RPM_500"
+            "tooltip": ""
         },
         {
             "enumClassName": "rev.A301.IdleMode",
@@ -60,7 +60,7 @@
                 "COAST"
             ],
             "moduleName": "rev",
-            "tooltip": "Members:\n\n  COAST\n\n  BRAKE"
+            "tooltip": ""
         }
     ],
     "instanceMethods": [
@@ -130,19 +130,6 @@
             "functionName": "clear_faults",
             "returnType": "rev.REVLibError",
             "tooltip": "Clears all sticky faults."
-        },
-        {
-            "args": [
-                {
-                    "defaultValue": "",
-                    "name": "self",
-                    "type": "rev.A301"
-                }
-            ],
-            "declaringClassName": "rev.A301",
-            "functionName": "disable",
-            "returnType": "None",
-            "tooltip": "Common interface for disabling a motor."
         },
         {
             "args": [
@@ -955,6 +942,19 @@
             "functionName": "set_voltage",
             "returnType": "None",
             "tooltip": "Sets the voltage output of the SpeedController. The behavior of\nthis call differs slightly from the WPILib documentation for this call\nsince the device internally sets the desired voltage (not a\ncompensation value). That means that this *can* be a 'set-and-forget'\ncall.\n\n:param output: The voltage to output. (-12.0 V to 12.0 V)"
+        },
+        {
+            "args": [
+                {
+                    "defaultValue": "",
+                    "name": "self",
+                    "type": "rev.A301"
+                }
+            ],
+            "declaringClassName": "rev.A301",
+            "functionName": "stop_motor",
+            "returnType": "None",
+            "tooltip": "Stops the motor until a new setpoint is sent."
         },
         {
             "args": [

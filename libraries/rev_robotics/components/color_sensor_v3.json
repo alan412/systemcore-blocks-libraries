@@ -37,7 +37,7 @@
                 "K50MS"
             ],
             "moduleName": "rev",
-            "tooltip": "Members:\n\n  K25MS\n\n  K50MS\n\n  K100MS\n\n  K200MS\n\n  K500MS\n\n  K1000MS\n\n  K2000MS"
+            "tooltip": ""
         },
         {
             "enumClassName": "rev.ColorSensorV3.ColorResolution",
@@ -50,7 +50,7 @@
                 "K20BIT"
             ],
             "moduleName": "rev",
-            "tooltip": "Members:\n\n  K20BIT\n\n  K19BIT\n\n  K18BIT\n\n  K17BIT\n\n  K16BIT\n\n  K13BIT"
+            "tooltip": ""
         },
         {
             "enumClassName": "rev.ColorSensorV3.GainFactor",
@@ -62,7 +62,7 @@
                 "K9X"
             ],
             "moduleName": "rev",
-            "tooltip": "Members:\n\n  K1X\n\n  K3X\n\n  K6X\n\n  K9X\n\n  K18X"
+            "tooltip": ""
         },
         {
             "enumClassName": "rev.ColorSensorV3.LEDCurrent",
@@ -77,7 +77,7 @@
                 "PULSE75M_A"
             ],
             "moduleName": "rev",
-            "tooltip": "Members:\n\n  PULSE2M_A\n\n  PULSE5M_A\n\n  PULSE10M_A\n\n  PULSE25M_A\n\n  PULSE50M_A\n\n  PULSE75M_A\n\n  PULSE100M_A\n\n  PULSE125M_A"
+            "tooltip": ""
         },
         {
             "enumClassName": "rev.ColorSensorV3.LEDPulseFrequency",
@@ -89,7 +89,7 @@
                 "K90K_HZ"
             ],
             "moduleName": "rev",
-            "tooltip": "Members:\n\n  K60K_HZ\n\n  K70K_HZ\n\n  K80K_HZ\n\n  K90K_HZ\n\n  K100K_HZ"
+            "tooltip": ""
         },
         {
             "enumClassName": "rev.ColorSensorV3.ProximityMeasurementRate",
@@ -103,7 +103,7 @@
                 "K6MS"
             ],
             "moduleName": "rev",
-            "tooltip": "Members:\n\n  K6MS\n\n  K12MS\n\n  K25MS\n\n  K50MS\n\n  K100MS\n\n  K200MS\n\n  K400MS"
+            "tooltip": ""
         },
         {
             "enumClassName": "rev.ColorSensorV3.ProximityResolution",
@@ -114,7 +114,7 @@
                 "K9BIT"
             ],
             "moduleName": "rev",
-            "tooltip": "Members:\n\n  K8BIT\n\n  K9BIT\n\n  K10BIT\n\n  K11BIT"
+            "tooltip": ""
         }
     ],
     "instanceMethods": [

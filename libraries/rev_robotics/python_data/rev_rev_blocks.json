@@ -951,7 +951,7 @@
                         "COAST"
                     ],
                     "moduleName": "rev",
-                    "tooltip": "Members:\n\n  COAST\n\n  BRAKE"
+                    "tooltip": ""
                 }
             ],
             "instanceMethods": [
@@ -982,6 +982,24 @@
                         },
                         {
                             "defaultValue": "",
+                            "name": "preset",
+                            "type": "rev.MotorPreset"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBaseConfig",
+                    "functionName": "apply",
+                    "returnType": "rev.SparkBaseConfig",
+                    "tooltip": "Applies the settings of a known motor model to this config.\n\nSets the smart current limit, and the advance commutation for motors\nthat need one. Settings the preset does not cover remain unchanged.\n\n:param preset: The motor model to apply\n\n:returns: The updated SparkBaseConfig for method chaining"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBaseConfig"
+                        },
+                        {
+                            "defaultValue": "",
                             "name": "config",
                             "type": "rev.SparkBaseConfig"
                         }
@@ -1001,42 +1019,6 @@
                         {
                             "defaultValue": "",
                             "name": "config",
-                            "type": "rev.AbsoluteEncoderConfig"
-                        }
-                    ],
-                    "declaringClassName": "rev.SparkBaseConfig",
-                    "functionName": "apply",
-                    "returnType": "rev.SparkBaseConfig",
-                    "tooltip": "Applies settings from an  AbsoluteEncoderConfig to this\nSparkBaseConfig.\n\nSettings in the provided config will overwrite existing values in this\nobject. Settings not specified in the provided config remain unchanged.\n\n:param config: The  AbsoluteEncoderConfig to copy settings from\n\n:returns: The updated  SparkBaseConfig for method chaining"
-                },
-                {
-                    "args": [
-                        {
-                            "defaultValue": "",
-                            "name": "self",
-                            "type": "rev.SparkBaseConfig"
-                        },
-                        {
-                            "defaultValue": "",
-                            "name": "config",
-                            "type": "rev.AnalogSensorConfig"
-                        }
-                    ],
-                    "declaringClassName": "rev.SparkBaseConfig",
-                    "functionName": "apply",
-                    "returnType": "rev.SparkBaseConfig",
-                    "tooltip": "Applies settings from an  AnalogSensorConfig to this\nSparkBaseConfig.\n\nSettings in the provided config will overwrite existing values in this\nobject. Settings not specified in the provided config remain unchanged.\n\n:param config: The  AnalogSensorConfig to copy settings from\n\n:returns: The updated  SparkBaseConfig for method chaining"
-                },
-                {
-                    "args": [
-                        {
-                            "defaultValue": "",
-                            "name": "self",
-                            "type": "rev.SparkBaseConfig"
-                        },
-                        {
-                            "defaultValue": "",
-                            "name": "config",
                             "type": "rev.EncoderConfig"
                         }
                     ],
@@ -1044,42 +1026,6 @@
                     "functionName": "apply",
                     "returnType": "rev.SparkBaseConfig",
                     "tooltip": "Applies settings from an  EncoderConfig to this\nSparkBaseConfig.\n\nSettings in the provided config will overwrite existing values in this\nobject. Settings not specified in the provided config remain unchanged.\n\n:param config: The  EncoderConfig to copy settings from\n\n:returns: The updated  SparkBaseConfig for method chaining"
-                },
-                {
-                    "args": [
-                        {
-                            "defaultValue": "",
-                            "name": "self",
-                            "type": "rev.SparkBaseConfig"
-                        },
-                        {
-                            "defaultValue": "",
-                            "name": "config",
-                            "type": "rev.LimitSwitchConfig"
-                        }
-                    ],
-                    "declaringClassName": "rev.SparkBaseConfig",
-                    "functionName": "apply",
-                    "returnType": "rev.SparkBaseConfig",
-                    "tooltip": "Applies settings from a  LimitSwitchConfig to this\nSparkBaseConfig.\n\nSettings in the provided config will overwrite existing values in this\nobject. Settings not specified in the provided config remain unchanged.\n\n:param config: The  LimitSwitchConfig to copy settings from\n\n:returns: The updated  SparkBaseConfig for method chaining"
-                },
-                {
-                    "args": [
-                        {
-                            "defaultValue": "",
-                            "name": "self",
-                            "type": "rev.SparkBaseConfig"
-                        },
-                        {
-                            "defaultValue": "",
-                            "name": "config",
-                            "type": "rev.SoftLimitConfig"
-                        }
-                    ],
-                    "declaringClassName": "rev.SparkBaseConfig",
-                    "functionName": "apply",
-                    "returnType": "rev.SparkBaseConfig",
-                    "tooltip": "Applies settings from a  SoftLimitConfig to this\nSparkBaseConfig.\n\nSettings in the provided config will overwrite existing values in this\nobject. Settings not specified in the provided config remain unchanged.\n\n:param config: The  SoftLimitConfig to copy settings from\n\n:returns: The updated  SparkBaseConfig for method chaining"
                 },
                 {
                     "args": [
@@ -1116,6 +1062,24 @@
                     "functionName": "apply",
                     "returnType": "rev.SparkBaseConfig",
                     "tooltip": "Applies settings from a  SignalsConfig to this\nSparkBaseConfig.\n\nSettings in the provided config will overwrite existing values in this\nobject. Settings not specified in the provided config remain unchanged.\n\n:param config: The  SignalsConfig to copy settings from\n\n:returns: The updated  SparkBaseConfig for method chaining"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBaseConfig"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "config",
+                            "type": "rev.SoftLimitConfig"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBaseConfig",
+                    "functionName": "apply",
+                    "returnType": "rev.SparkBaseConfig",
+                    "tooltip": "Applies settings from a SoftLimitConfig to this SparkBaseConfig.\n\nSettings in the provided config will overwrite existing values in this\nobject. Settings not specified in the provided config remain unchanged.\n\n:param config: The SoftLimitConfig to copy settings from\n\n:returns: The updated SparkBaseConfig for method chaining"
                 },
                 {
                     "args": [
@@ -1265,29 +1229,6 @@
                         },
                         {
                             "defaultValue": "",
-                            "name": "limit",
-                            "type": "float"
-                        },
-                        {
-                            "defaultValue": "0",
-                            "name": "chop_cycles",
-                            "type": "int"
-                        }
-                    ],
-                    "declaringClassName": "rev.SparkBaseConfig",
-                    "functionName": "secondary_current_limit",
-                    "returnType": "rev.SparkBaseConfig",
-                    "tooltip": "Sets the secondary current limit in Amps.\n\nThe motor controller will disable the output of the controller briefly\nif the current limit is exceeded to reduce the current. This limit is a\nsimplified 'on/off' controller. This limit is enabled by default but is\nset higher than the default Smart Current Limit.\n\nThe time the controller is off after the current limit is reached is\ndetermined by the parameter limitCycles, which is the number of PWM\ncycles (20kHz). The recommended value is the default of 0 which is the\nminimum time and is part of a PWM cycle from when the over current is\ndetected. This allows the controller to regulate the current close to the\nlimit value.\n\nThe total time is set by the equation <code>\nt = (50us - t0) + 50us * limitCycles\nt = total off time after over current\nt0 = time from the start of the PWM cycle until over current is detected\n</code>\n\n:param limit:       The current limit in Amps.\n:param chop_cycles: The number of additional PWM cycles to turn the driver\n                    off after overcurrent is detected.\n\n:returns: The modified SparkBaseConfig object for method chaining"
-                },
-                {
-                    "args": [
-                        {
-                            "defaultValue": "",
-                            "name": "self",
-                            "type": "rev.SparkBaseConfig"
-                        },
-                        {
-                            "defaultValue": "",
                             "name": "idle_mode",
                             "type": "rev.SparkBaseConfig.IdleMode"
                         }
@@ -1308,22 +1249,12 @@
                             "defaultValue": "",
                             "name": "stall_limit",
                             "type": "int"
-                        },
-                        {
-                            "defaultValue": "0",
-                            "name": "free_limit",
-                            "type": "int"
-                        },
-                        {
-                            "defaultValue": "20000",
-                            "name": "limit_rpm",
-                            "type": "int"
                         }
                     ],
                     "declaringClassName": "rev.SparkBaseConfig",
                     "functionName": "smart_current_limit",
                     "returnType": "rev.SparkBaseConfig",
-                    "tooltip": "Sets the current limit in Amps.\n\nThe motor controller will reduce the controller voltage output to\navoid surpassing this limit. This limit is enabled by default and used\nfor brushless only. This limit is highly recommended when using the NEO\nbrushless motor.\n\nThe NEO Brushless Motor has a low internal resistance, which can mean\nlarge current spikes that could be enough to cause damage to the motor\nand controller. This current limit provides a smarter strategy to deal\nwith high current draws and keep the motor and controller operating in a\nsafe region.\n\nThe controller can also limit the current based on the RPM of the\nmotor in a linear fashion to help with controllability in closed loop\ncontrol. For a response that is linear the entire RPM range leave limit\nRPM at 0.\n\n:param stall_limit: The current limit in Amps at 0 RPM.\n:param free_limit:  The current limit at free speed (5700RPM for NEO).\n:param limit_rpm:   RPM less than this value will be set to the stallLimit,\n                    RPM values greater than limitRpm will scale linearly to freeLimit\n\n:returns: The modified SparkBaseConfig object for method chaining"
+                    "tooltip": "Sets the current limit in Amps.\n\nThe motor controller will reduce the controller voltage output to\navoid surpassing this limit. This limit is enabled by default and used\nfor brushless only. This limit is highly recommended when using the NEO\nbrushless motor.\n\nThe NEO Brushless Motor has a low internal resistance, which can mean\nlarge current spikes that could be enough to cause damage to the motor\nand controller. This current limit provides a smarter strategy to deal\nwith high current draws and keep the motor and controller operating in a\nsafe region.\n\nOn a SPARK Lite this sets the only current limit it has. SPARK MAX\nand SPARK Flex also limit the current by motor RPM; see\nSparkExtendedConfig::SmartCurrentLimit(int, int, int).\n\n:param stall_limit: The current limit in Amps.\n\n:returns: The modified SparkBaseConfig object for method chaining"
                 },
                 {
                     "args": [
@@ -1346,18 +1277,6 @@
             ],
             "instanceVariables": [
                 {
-                    "name": "absolute_encoder",
-                    "tooltip": "",
-                    "type": "rev.AbsoluteEncoderConfig",
-                    "writable": false
-                },
-                {
-                    "name": "analog_sensor",
-                    "tooltip": "",
-                    "type": "rev.AnalogSensorConfig",
-                    "writable": false
-                },
-                {
                     "name": "closed_loop",
                     "tooltip": "",
                     "type": "rev.ClosedLoopConfig",
@@ -1370,12 +1289,6 @@
                     "writable": false
                 },
                 {
-                    "name": "limit_switch",
-                    "tooltip": "",
-                    "type": "rev.LimitSwitchConfig",
-                    "writable": false
-                },
-                {
                     "name": "signals",
                     "tooltip": "",
                     "type": "rev.SignalsConfig",
@@ -1385,6 +1298,768 @@
                     "name": "soft_limit",
                     "tooltip": "",
                     "type": "rev.SoftLimitConfig",
+                    "writable": false
+                }
+            ],
+            "isComponent": false,
+            "moduleName": "rev",
+            "staticMethods": []
+        },
+        {
+            "className": "rev.SparkExtended",
+            "classVariables": [
+                {
+                    "name": "API_BUILD_VERSION",
+                    "tooltip": "",
+                    "type": "int",
+                    "writable": false
+                },
+                {
+                    "name": "API_MAJOR_VERSION",
+                    "tooltip": "",
+                    "type": "int",
+                    "writable": false
+                },
+                {
+                    "name": "API_MINOR_VERSION",
+                    "tooltip": "",
+                    "type": "int",
+                    "writable": false
+                },
+                {
+                    "name": "API_VERSION",
+                    "tooltip": "",
+                    "type": "int",
+                    "writable": false
+                }
+            ],
+            "constructors": [
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "can_port",
+                            "type": "wpilib.CANPort"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "device_id",
+                            "type": "int"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "type",
+                            "type": "rev.SparkLowLevel.MotorType"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "model",
+                            "type": "rev.SparkLowLevel.SparkModel"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkExtended",
+                    "functionName": "__init__",
+                    "returnType": "rev.SparkExtended",
+                    "tooltip": "Create a new object to control a SPARK motor controller with the\nextended feature set.\n\n:param can_port:  The CAN port this device is connected to.\n:param device_id: The device ID.\n:param type:      The motor type connected to the controller.\n:param model:     The model (kSparkMax or kSparkFlex) of the controller."
+                }
+            ],
+            "enums": [],
+            "instanceMethods": [
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "clear_faults",
+                    "returnType": "rev.REVLibError",
+                    "tooltip": "Clears all sticky faults."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "config",
+                            "type": "rev.SparkBaseConfig"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "reset_mode",
+                            "type": "rev.ResetMode"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "persist_mode",
+                            "type": "rev.PersistMode"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "configure",
+                    "returnType": "rev.REVLibError",
+                    "tooltip": "Set the configuration for the SPARK.\n\nIf @c resetMode is ResetMode::kResetSafeParameters, this\nmethod will reset safe writable parameters to their default values before\nsetting the given configuration. The following parameters will not be\nreset by this action: CAN ID, Motor Type, Idle Mode, PWM Input Deadband,\nand Duty Cycle Offset.\n\nIf @c persistMode is PersistMode::kPersistParameters, this\nmethod will save all parameters to the SPARK's non-volatile memory after\nsetting the given configuration. This will allow parameters to persist\nacross power cycles.\n\n:param config:       The desired SPARK configuration\n:param reset_mode:   Whether to reset safe parameters before setting the\n                     configuration\n:param persist_mode: Whether to persist the parameters after setting the\n                     configuration\n\n:returns: REVLibError::kOk if successful"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "config",
+                            "type": "rev.SparkBaseConfig"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "reset_mode",
+                            "type": "rev.ResetMode"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "persist_mode",
+                            "type": "rev.PersistMode"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "configure_async",
+                    "returnType": "rev.REVLibError",
+                    "tooltip": "Set the configuration for the SPARK without waiting for a response.\n\nIf @c resetMode is ResetMode::kResetSafeParameters, this\nmethod will reset safe writable parameters to their default values before\nsetting the given configuration. The following parameters will not be\nreset by this action: CAN ID, Motor Type, Idle Mode, PWM Input Deadband,\nand Duty Cycle Offset.\n\nIf @c persistMode is PersistMode::kPersistParameters, this\nmethod will save all parameters to the SPARK's non-volatile memory after\nsetting the given configuration. This will allow parameters to persist\nacross power cycles.\n\nNOTE: The configuration is checked before this method returns. If it\nis invalid for this device, nothing is sent and the error is returned.\nOtherwise this method immediately returns REVLibError::kOk and the\naction will be done in the background. Any errors that occur will be\nreported to the driver station.\n\n:param config:       The desired SPARK configuration\n:param reset_mode:   Whether to reset safe parameters before setting the\n                     configuration\n:param persist_mode: Whether to persist the parameters after setting the\n                     configuration\n\n:returns: REVLibError::kOk, or the error if the configuration is invalid\n          for this device (such as REVLibError::kParamUnsupportedByDevice)\n          @see Configure()"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkExtended"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkExtended",
+                    "functionName": "get_absolute_encoder",
+                    "returnType": "rev.SparkAbsoluteEncoder",
+                    "tooltip": "Returns an object for interfacing with a connected absolute encoder.\n\nThe default encoder type is assumed to be a duty cycle sensor."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkExtended"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkExtended",
+                    "functionName": "get_analog",
+                    "returnType": "rev.SparkAnalogSensor",
+                    "tooltip": "Returns an object for interfacing with a connected analog sensor.\nBy default, the mode is set to kAbsolute, thus treating the\nsensor as an absolute sensor."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "get_applied_output",
+                    "returnType": "rev.Signal_double",
+                    "tooltip": "Returns motor controller's output duty cycle.\n\n:returns: Signal containing the applied output duty cycle"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "get_bus_voltage",
+                    "returnType": "rev.Signal_double",
+                    "tooltip": "Returns the voltage fed into the motor controller.\n\n:returns: Signal containing the bus voltage"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkLowLevel"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkLowLevel",
+                    "functionName": "get_can_port",
+                    "returnType": "wpilib.CANPort",
+                    "tooltip": "Get the configured CAN port of the SPARK.\n\n:returns: wpi::CANPort The CAN port this device is connected to"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "get_closed_loop_controller",
+                    "returnType": "rev.SparkClosedLoopController",
+                    "tooltip": "Returns an object for interfacing with the integrated Closed Loop\nController."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkLowLevel"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkLowLevel",
+                    "functionName": "get_device_id",
+                    "returnType": "int",
+                    "tooltip": "Get the configured Device ID of the SPARK.\n\n:returns: int device ID"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "get_encoder",
+                    "returnType": "rev.SparkRelativeEncoder",
+                    "tooltip": "Returns an object for interfacing with the encoder connected to the\nencoder pins or front port of the SPARK MAX or the motor interface of the\nSPARK Flex."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "get_faults",
+                    "returnType": "rev.Signal_SparkFaults",
+                    "tooltip": "Get the active faults that are currently present on the SPARK. Faults\nare fatal errors that prevent the motor from running.\n\n:returns: Signal containing each fault and their active value"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkLowLevel"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkLowLevel",
+                    "functionName": "get_firmware_string",
+                    "returnType": "str",
+                    "tooltip": "Get the firmware version of the SPARK as a string.\n\n:returns: std::string Human readable firmware version string"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkLowLevel"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkLowLevel",
+                    "functionName": "get_firmware_version",
+                    "returnType": "int",
+                    "tooltip": "Get the firmware version of the SPARK.\n\n:returns: uint32_t Firmware version integer. Value is represented as 4\n          bytes, Major.Minor.Build H.Build L"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkLowLevel"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkLowLevel",
+                    "functionName": "get_firmware_version",
+                    "returnType": "tuple[int, bool]",
+                    "tooltip": ""
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkExtended"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkExtended",
+                    "functionName": "get_forward_limit_switch",
+                    "returnType": "rev.SparkLimitSwitch",
+                    "tooltip": "Returns an object for interfacing with the forward limit switch connected\nto the appropriate pins on the data port.\n\nThis call will disable support for the alternate encoder."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "get_forward_soft_limit",
+                    "returnType": "rev.SparkSoftLimit",
+                    "tooltip": "Returns an object for interfacing with the forward soft limit."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "get_inverted",
+                    "returnType": "bool",
+                    "tooltip": "Common interface for returning the inversion state of a speed controller.\n\nThis call has no effect if the controller is a follower.\n\n:deprecated: Use SparkBaseConfigAccessor.GetInverted() via\n             SparkMax.configAccessor or SparkFlex.configAccessor instead\n\n:returns: isInverted The state of inversion, true is inverted."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "get_last_error",
+                    "returnType": "rev.REVLibError",
+                    "tooltip": "All device errors are tracked on a per thread basis for all\ndevices in that thread. This is meant to be called\nimmediately following another call that has the possibility\nof throwing an error to validate if an  error has occurred.\n\n:returns: the last error that was generated."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "get_motor_temperature",
+                    "returnType": "rev.Signal_double",
+                    "tooltip": "Returns the motor temperature in Celsius.\n\n:returns: Signal containing the motor temperature in Celsius"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkLowLevel"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkLowLevel",
+                    "functionName": "get_motor_type",
+                    "returnType": "rev.SparkLowLevel.MotorType",
+                    "tooltip": "Get the motor type setting for the SPARK.\n\n:returns: MotorType Motor type setting"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "get_output_current",
+                    "returnType": "rev.Signal_double",
+                    "tooltip": "Returns motor controller's output current in Amps.\n\n:returns: Signal containing the output current in Amps"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkLowLevel"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkLowLevel",
+                    "functionName": "get_periodic_status8",
+                    "returnType": "rev.Signal_SparkPeriodicStatus8",
+                    "tooltip": "Get Periodic Status 8 Signal for the SPARK.\n\n:returns: rev::util::Signal<PeriodicStatus8> Signal containing Periodic\n          status 8"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkLowLevel"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkLowLevel",
+                    "functionName": "get_periodic_status9",
+                    "returnType": "rev.Signal_SparkPeriodicStatus9",
+                    "tooltip": "Get Periodic Status 9 Signal for the SPARK.\n\n:returns: rev::util::Signal<PeriodicStatus9> Signal containing Periodic\n          status 9"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkExtended"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkExtended",
+                    "functionName": "get_reverse_limit_switch",
+                    "returnType": "rev.SparkLimitSwitch",
+                    "tooltip": "Returns an object for interfacing with the reverse limit switch connected\nto the appropriate pins on the data port.\n\nThis call will disable support for the alternate encoder."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "get_reverse_soft_limit",
+                    "returnType": "rev.SparkSoftLimit",
+                    "tooltip": "Returns an object for interfacing with the reverse soft limit."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkLowLevel"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkLowLevel",
+                    "functionName": "get_serial_number",
+                    "returnType": "list[int]",
+                    "tooltip": "Get the unique serial number of the SPARK. Currently not implemented.\n\n:returns: std::vector<uint8_t> Vector of bytes representig the unique\n          serial number"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "get_sticky_faults",
+                    "returnType": "rev.Signal_SparkFaults",
+                    "tooltip": "Get the sticky faults that were present on the SPARK at one point\nsince the sticky faults were last cleared. Faults are fatal errors\nthat prevent the motor from running.\n\nSticky faults can be cleared with SparkBase::ClearFaults().\n\n:returns: Signal containing each fault and their sticky value"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "get_sticky_warnings",
+                    "returnType": "rev.Signal_SparkWarnings",
+                    "tooltip": "Get the sticky warnings that were present on the SPARK at one point\nsince the sticky warnings were last cleared. Warnings are non-fatal\nerrors.\n\nSticky warnings can be cleared with SparkBase::clearFaults().\n\n:returns: Signal containing each warning and their sticky value"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "get_throttle",
+                    "returnType": "float",
+                    "tooltip": "Gets the throttle of the motor controller.\n\n:returns: The throttle where -1 represents full reverse and 1 represents\n          full forward."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "get_warnings",
+                    "returnType": "rev.Signal_SparkWarnings",
+                    "tooltip": "Get the active warnings that are currently present on the SPARK.\nWarnings are non-fatal errors.\n\n:returns: Signal containing each warning and their active value"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "has_active_fault",
+                    "returnType": "rev.Signal_bool",
+                    "tooltip": ""
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "has_active_warning",
+                    "returnType": "rev.Signal_bool",
+                    "tooltip": "Get whether the SPARK has one or more active warnings.\n\n:returns: Signal containing true if there is an active warning\n          @see GetWarnings()"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "has_sticky_fault",
+                    "returnType": "rev.Signal_bool",
+                    "tooltip": "Get whether the SPARK has one or more sticky faults.\n\n:returns: Signal containing true if there is a sticky fault\n          @see GetStickyFaults()"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "has_sticky_warning",
+                    "returnType": "rev.Signal_bool",
+                    "tooltip": "Get whether the SPARK has one or more sticky warnings.\n\n:returns: Signal containing true if there is a sticky warning\n          @see GetStickyWarnings()"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "is_follower",
+                    "returnType": "rev.Signal_bool",
+                    "tooltip": "Returns whether the controller is following another controller\n\n:returns: Signal containing True if this device is following another\n          controller false otherwise"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "pause_follower_mode",
+                    "returnType": "rev.REVLibError",
+                    "tooltip": "Pause follower mode.\n\nNOTE: If the SPARK experiences a power cycle and has follower mode\nconfigured, follower mode will automatically restart.\n\n:returns: REVLibError::kOk if successful"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "pause_follower_mode_async",
+                    "returnType": "rev.REVLibError",
+                    "tooltip": "Pause follower mode without waiting for a response.\n\nNOTE: If the SPARK experiences a power cycle and has follower mode\nconfigured, follower mode will automatically restart.\n\nNOTE: This method will immediately return REVLibError::kOk and the\naction will be done in the background. Any errors that occur will be\nreported to the driver station.\n\n:returns: REVLibError::kOk\n          @see PauseFollowerMode()"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "resume_follower_mode",
+                    "returnType": "rev.REVLibError",
+                    "tooltip": "Resume follower mode if the SPARK has a valid follower mode config.\n\nNOTE: Follower mode will start automatically upon configuring follower\nmode. If the SPARK experiences a power cycle and has follower mode\nconfigured, follower mode will automatically restart. This method is only\nuseful after PauseFollowerMode() has been called.\n\n:returns: REVLibError::kOk if successful"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "resume_follower_mode_async",
+                    "returnType": "rev.REVLibError",
+                    "tooltip": "Resume follower mode if the SPARK has a valid follower\nmode config without waiting for a response.\n\nNOTE: Follower mode will start automatically upon configuring follower\nmode. If the SPARK experiences a power cycle and has follower mode\nconfigured, follower mode will automatically restart. This method is only\nuseful after PauseFollowerMode() has been called.\n\nNOTE: This method will immediately return REVLibError::kOk and the\naction will be done in the background. Any errors that occur will be\nreported to the driver station.\n\n:returns: REVLibError::kOk\n          @see ResumeFollowerMode()"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkLowLevel"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "num_retries",
+                            "type": "int"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkLowLevel",
+                    "functionName": "set_can_max_retries",
+                    "returnType": "None",
+                    "tooltip": "Set the maximum number of times to retry an RTR CAN frame. This applies\nto calls such as SetParameter* and GetParameter* where a request is made\nto the SPARK motor controller and a response is expected. Anytime sending\nthe request or receiving the response fails, it will retry the request a\nnumber of times, no more than the value set by this method. If an attempt\nsucceeds, it will immediately return. The minimum number of retries is 0,\nwhere only a single attempt will be made and will return regardless of\nsuccess or failure.\n\nThe default maximum is 5 retries.\n\n:param num_retries: The maximum number of retries"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "milliseconds",
+                            "type": "int"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "set_can_timeout",
+                    "returnType": "rev.REVLibError",
+                    "tooltip": "Sets the timeout duration for waiting for CAN responses from the device.\n\n:param milliseconds: The timeout in milliseconds."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkLowLevel"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "period_ms",
+                            "type": "int"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkLowLevel",
+                    "functionName": "set_control_frame_period_ms",
+                    "returnType": "None",
+                    "tooltip": "Set the control frame send period for the native CAN Send thread. To\ndisable periodic sends, set periodMs to 0.\n\n:param period_ms: The send period in milliseconds between 1ms and 100ms\n                  or set to 0 to disable periodic sends. Note this is not updated until\n                  the next call to Set() or SetReference()."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "is_inverted",
+                            "type": "bool"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "set_inverted",
+                    "returnType": "None",
+                    "tooltip": "Common interface for inverting direction of a speed controller.\n\nThis call has no effect if the controller is a follower. To invert\na follower, see the follow() method.\n\n:deprecated: Use SparkBaseConfig.Inverted() with Configure() instead\n\n:param is_inverted: The state of inversion, true is inverted."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkLowLevel"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "timeout_ms",
+                            "type": "int"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkLowLevel",
+                    "functionName": "set_periodic_frame_timeout",
+                    "returnType": "None",
+                    "tooltip": "Set the amount of time to wait for a periodic status frame before\nreturning a timeout error. This timeout will apply to all periodic status\nframes for the SPARK motor controller.\n\nTo prevent invalid timeout errors, the minimum timeout for a given\nperiodic status is 2.1 times its period. To use the minimum timeout for\nall status frames, set timeoutMs to 0.\n\nThe default timeout is 500ms.\n\n:param timeout_ms: The timeout in milliseconds"
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "throttle",
+                            "type": "float"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "set_throttle",
+                    "returnType": "None",
+                    "tooltip": "Sets the throttle of the motor controller.\n\n:param throttle: The throttle where -1 indicates full reverse and 1\n                 indicates full forward."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        },
+                        {
+                            "defaultValue": "",
+                            "name": "output",
+                            "type": "wpimath.units.volts"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "set_voltage",
+                    "returnType": "None",
+                    "tooltip": "Sets the voltage output of the SpeedController.  This is equivalent to\na call to SetReference(output, SparkBase::ControlType::kVoltage). The\nbehavior of this call differs slightly from the WPILib documentation for\nthis call since the device internally sets the desired voltage (not a\ncompensation value). That means that this *can* be a 'set-and-forget'\ncall.\n\n:param output: The voltage to output."
+                },
+                {
+                    "args": [
+                        {
+                            "defaultValue": "",
+                            "name": "self",
+                            "type": "rev.SparkBase"
+                        }
+                    ],
+                    "declaringClassName": "rev.SparkBase",
+                    "functionName": "stop_motor",
+                    "returnType": "None",
+                    "tooltip": "Stops the motor by setting its throttle to 0, until a new setpoint is\nsent."
+                }
+            ],
+            "instanceVariables": [
+                {
+                    "name": "config_accessor",
+                    "tooltip": "Accessor for the parameters shared by every SPARK with the extended\nfeature set. SparkMax and SparkFlex hide this with an accessor for\ntheir own model.\n\nNOTE: This uses calls that are blocking to retrieve parameters and should\nbe used infrequently.",
+                    "type": "rev.SparkExtendedConfigAccessor",
                     "writable": false
                 }
             ],
@@ -1453,7 +2128,7 @@
                         "VOLTAGE"
                     ],
                     "moduleName": "rev",
-                    "tooltip": "Members:\n\n  DUTY_CYCLE\n\n  VELOCITY\n\n  VOLTAGE\n\n  POSITION\n\n  CURRENT\n\n  MAX_MOTION_POSITION_CONTROL\n\n  MAX_MOTION_VELOCITY_CONTROL"
+                    "tooltip": ""
                 },
                 {
                     "enumClassName": "rev.SparkLowLevel.MotorType",
@@ -1462,7 +2137,7 @@
                         "BRUSHLESS"
                     ],
                     "moduleName": "rev",
-                    "tooltip": "Members:\n\n  BRUSHED\n\n  BRUSHLESS"
+                    "tooltip": ""
                 },
                 {
                     "enumClassName": "rev.SparkLowLevel.ParameterStatus",
@@ -1475,7 +2150,7 @@
                         "OK"
                     ],
                     "moduleName": "rev",
-                    "tooltip": "Members:\n\n  OK\n\n  INVALID_ID\n\n  MISMATCH_TYPE\n\n  ACCESS_MODE\n\n  INVALID\n\n  NOT_IMPLEMENTED_DEPRECATED"
+                    "tooltip": ""
                 },
                 {
                     "enumClassName": "rev.SparkLowLevel.PeriodicFrame",
@@ -1492,46 +2167,21 @@
                         "STATUS9"
                     ],
                     "moduleName": "rev",
-                    "tooltip": "Members:\n\n  STATUS0\n\n  STATUS1\n\n  STATUS2\n\n  STATUS3\n\n  STATUS4\n\n  STATUS5\n\n  STATUS6\n\n  STATUS7\n\n  STATUS8\n\n  STATUS9"
+                    "tooltip": ""
                 },
                 {
                     "enumClassName": "rev.SparkLowLevel.SparkModel",
                     "enumValues": [
                         "SPARK_FLEX",
+                        "SPARK_LITE",
                         "SPARK_MAX",
                         "UNKNOWN"
                     ],
                     "moduleName": "rev",
-                    "tooltip": "Members:\n\n  UNKNOWN\n\n  SPARK_FLEX\n\n  SPARK_MAX"
+                    "tooltip": ""
                 }
             ],
             "instanceMethods": [
-                {
-                    "args": [
-                        {
-                            "defaultValue": "",
-                            "name": "self",
-                            "type": "rev.SparkLowLevel"
-                        }
-                    ],
-                    "declaringClassName": "rev.SparkLowLevel",
-                    "functionName": "create_sim_fault_manager",
-                    "returnType": "None",
-                    "tooltip": "Create the sim gui Fault Manager for this Spark Device"
-                },
-                {
-                    "args": [
-                        {
-                            "defaultValue": "",
-                            "name": "self",
-                            "type": "wpilib.MotorController"
-                        }
-                    ],
-                    "declaringClassName": "wpilib.MotorController",
-                    "functionName": "disable",
-                    "returnType": "None",
-                    "tooltip": "Disables the motor controller."
-                },
                 {
                     "args": [
                         {
@@ -1802,7 +2452,7 @@
                         "SLOT3"
                     ],
                     "moduleName": "rev",
-                    "tooltip": "Members:\n\n  SLOT0\n\n  SLOT1\n\n  SLOT2\n\n  SLOT3"
+                    "tooltip": ""
                 },
                 {
                     "enumClassName": "rev.FeedbackSensor",
@@ -1816,7 +2466,7 @@
                         "PRIMARY_ENCODER"
                     ],
                     "moduleName": "rev",
-                    "tooltip": "Members:\n\n  NO_SENSOR\n\n  PRIMARY_ENCODER\n\n  ANALOG_SENSOR\n\n  ALTERNATE_OR_EXTERNAL_ENCODER\n\n  ABSOLUTE_ENCODER\n\n  DETACHED_ABSOLUTE_ENCODER\n\n  DETACHED_RELATIVE_ENCODER"
+                    "tooltip": ""
                 },
                 {
                     "enumClassName": "rev.REVLibError",
@@ -1827,6 +2477,7 @@
                         "DUPLICATE_CAN_ID",
                         "ERROR",
                         "FEEDBACK_SENSOR_INCOMPATIBLE_WITH_DATA_PORT_CONFIG",
+                        "FEEDBACK_SENSOR_UNSUPPORTED_BY_DEVICE",
                         "FIRMWARE_TOO_NEW",
                         "FIRMWARE_TOO_OLD",
                         "FOLLOW_CONFIG_MISMATCH",
@@ -1843,6 +2494,7 @@
                         "PARAM_INVALID_VALUE",
                         "PARAM_MISMATCH_TYPE",
                         "PARAM_NOT_IMPLEMENTED_DEPRECATED",
+                        "PARAM_UNSUPPORTED_BY_DEVICE",
                         "SETPOINT_OUT_OF_RANGE",
                         "SPARK_FLEX_BRUSHED_WITHOUT_DOCK",
                         "SPARK_MAX_DATA_PORT_ALREADY_CONFIGURED_DIFFERENTLY",
@@ -1850,7 +2502,7 @@
                         "UNKNOWN"
                     ],
                     "moduleName": "rev",
-                    "tooltip": "Members:\n\n  OK\n\n  ERROR\n\n  TIMEOUT\n\n  NOT_IMPLEMENTED\n\n  HAL_ERROR\n\n  CANT_FIND_FIRMWARE\n\n  FIRMWARE_TOO_OLD\n\n  FIRMWARE_TOO_NEW\n\n  PARAM_INVALID_ID\n\n  PARAM_MISMATCH_TYPE\n\n  PARAM_ACCESS_MODE\n\n  PARAM_INVALID\n\n  PARAM_NOT_IMPLEMENTED_DEPRECATED\n\n  FOLLOW_CONFIG_MISMATCH\n\n  INVALID\n\n  SETPOINT_OUT_OF_RANGE\n\n  UNKNOWN\n\n  CAN_DISCONNECTED\n\n  DUPLICATE_CAN_ID\n\n  INVALID_CAN_ID\n\n  SPARK_MAX_DATA_PORT_ALREADY_CONFIGURED_DIFFERENTLY\n\n  SPARK_FLEX_BRUSHED_WITHOUT_DOCK\n\n  INVALID_BRUSHLESS_ENCODER_CONFIGURATION\n\n  FEEDBACK_SENSOR_INCOMPATIBLE_WITH_DATA_PORT_CONFIG\n\n  PARAM_INVALID_CHANNEL\n\n  PARAM_INVALID_VALUE\n\n  CANNOT_PERSIST_PARAMETERS_WHILE_ENABLED"
+                    "tooltip": ""
                 }
             ],
             "functions": [],
@@ -1871,8 +2523,11 @@
         }
     ],
     "subclasses": {
-        "rev.SparkLowLevel": [
+        "rev.SparkExtended": [
             "rev_blocks.SparkMax"
+        ],
+        "rev.SparkLowLevel": [
+            "rev.SparkExtended"
         ],
         "wpilib.MotorController": [
             "rev.A301",
